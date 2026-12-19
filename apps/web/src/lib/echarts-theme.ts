@@ -1,9 +1,10 @@
 import * as echarts from 'echarts/core';
-import { BarChart, LineChart } from 'echarts/charts';
+import { BarChart, LineChart, ScatterChart } from 'echarts/charts';
 import {
   GridComponent,
   LegendComponent,
   MarkAreaComponent,
+  MarkLineComponent,
   TooltipComponent,
 } from 'echarts/components';
 import { CanvasRenderer } from 'echarts/renderers';
@@ -11,10 +12,12 @@ import { CanvasRenderer } from 'echarts/renderers';
 echarts.use([
   LineChart,
   BarChart,
+  ScatterChart,
   GridComponent,
   TooltipComponent,
   LegendComponent,
   MarkAreaComponent,
+  MarkLineComponent,
   CanvasRenderer,
 ]);
 
@@ -30,6 +33,7 @@ export const NEXORA_CHART_COLORS = {
   neutral: '#8a8f98',
   negative: '#b02429',
   insufficientData: '#ccd0d6',
+  warning: '#996810',
   gridline: '#e2e5ea',
   axisText: '#6b707a',
   tooltipBg: '#24282f',
