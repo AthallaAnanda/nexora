@@ -1,0 +1,25 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build outputs
+apps/web/dist/
+dist/
+.vite/
+coverage/
+
+# Environment & secrets
+.env
+.env.local
+.env.*.local
+
+# Logs & OS files
+*.log
+.DS_Store
+Thumbs.db
+
+# Go artifacts
+bin/
+*.exe
+*.test
+*.out
