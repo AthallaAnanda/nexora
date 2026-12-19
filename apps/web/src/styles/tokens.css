@@ -1,0 +1,134 @@
+@import "tailwindcss";
+
+@theme {
+  /* Typography */
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Tier 1: Primitives (Do not reference directly inside components) */
+  --color-neutral-0: #ffffff;
+  --color-neutral-50: #f9fafc;
+  --color-neutral-100: #f0f2f6;
+  --color-neutral-200: #e2e5ea;
+  --color-neutral-300: #ccd0d6;
+  --color-neutral-400: #8a8f98;
+  --color-neutral-500: #6b707a;
+  --color-neutral-600: #515760;
+  --color-neutral-700: #3a3f47;
+  --color-neutral-800: #24282f;
+  --color-neutral-900: #14171d;
+  --color-neutral-950: #070a0f;
+
+  --color-emerald-50: #ecf9f0;
+  --color-emerald-100: #d4f2dd;
+  --color-emerald-200: #ace6bf;
+  --color-emerald-500: #269258;
+  --color-emerald-600: #197746;
+  --color-emerald-700: #165f38;
+  --color-emerald-800: #12472a;
+
+  --color-amber-50: #fef5ea;
+  --color-amber-100: #fee8ca;
+  --color-amber-200: #fdd194;
+  --color-amber-500: #c88a1e;
+  --color-amber-600: #996810;
+  --color-amber-700: #744e09;
+  --color-amber-800: #583a05;
+
+  --color-red-50: #fff2f0;
+  --color-red-100: #fee0dd;
+  --color-red-200: #fdbfb9;
+  --color-red-500: #d03c3c;
+  --color-red-600: #b02429;
+  --color-red-700: #8d1f22;
+  --color-red-800: #6c1a1a;
+
+  /* Extra muted categorical chart hues (ECharts only) */
+  --color-chart-steel: #4e6c81;
+  --color-chart-sage-teal: #42706a;
+  --color-chart-ochre: #8e6c35;
+  --color-chart-rose-clay: #8f5755;
+
+  /* Tier 2: Semantic tokens (Components consume ONLY these) */
+  --color-bg-page: var(--color-neutral-0);
+  --color-bg-surface: var(--color-neutral-50);
+  --color-bg-raised: var(--color-neutral-0);
+  --color-bg-sunken: var(--color-neutral-100);
+
+  --color-text-primary: var(--color-neutral-900);
+  --color-text-secondary: var(--color-neutral-600);
+  --color-text-muted: var(--color-neutral-500);
+  --color-text-disabled: var(--color-neutral-400);
+  --color-text-inverse: var(--color-neutral-0);
+  --color-text-on-accent: var(--color-neutral-0);
+
+  --color-separator: var(--color-neutral-200);
+  --color-border-subtle: var(--color-neutral-200);
+  --color-border-default: var(--color-neutral-300);
+  --color-border-input: var(--color-neutral-400);
+  --color-border-focus: var(--color-neutral-800);
+
+  --color-accent-subtle: var(--color-neutral-100);
+  --color-accent-subtle-hover: var(--color-neutral-200);
+  --color-accent-border: var(--color-neutral-300);
+  --color-accent-solid: var(--color-neutral-900);
+  --color-accent-solid-hover: var(--color-neutral-800);
+  --color-accent-solid-active: var(--color-neutral-950);
+  --color-accent-text: var(--color-neutral-900);
+
+  --color-positive-subtle: var(--color-emerald-50);
+  --color-positive-border: var(--color-emerald-200);
+  --color-positive-solid: var(--color-emerald-600);
+  --color-positive-text: var(--color-emerald-700);
+
+  --color-warning-subtle: var(--color-amber-50);
+  --color-warning-border: var(--color-amber-200);
+  --color-warning-solid: var(--color-amber-600);
+  --color-warning-text: var(--color-amber-700);
+
+  --color-danger-subtle: var(--color-red-50);
+  --color-danger-border: var(--color-red-200);
+  --color-danger-solid: var(--color-red-600);
+  --color-danger-text: var(--color-red-700);
+
+  /* Radii */
+  --radius-control: 0.375rem;
+  --radius-card: 0.5rem;
+  --radius-panel: 0.75rem;
+
+  /* Elevation */
+  --shadow-raised: 0 1px 2px rgba(20, 23, 29, 0.05), 0 4px 12px rgba(20, 23, 29, 0.08);
+  --shadow-overlay: 0 8px 30px rgba(20, 23, 29, 0.14);
+}
+
+:root {
+  --color-bg-overlay: rgba(7, 10, 15, 0.42);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-bg-page);
+    color: var(--color-text-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .nexora-link {
+    color: var(--color-accent-text);
+    text-decoration-line: underline;
+    text-underline-position: from-font;
+    text-decoration-color: var(--color-border-input);
+    text-underline-offset: 2px;
+  }
+
+  @media (hover: hover) {
+    .nexora-link:hover {
+      text-decoration-color: var(--color-accent-text);
+    }
+  }
+}
