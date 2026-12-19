@@ -1,15 +1,21 @@
 import { Navigate, Route, Routes } from 'react-router-dom';
 import { AppShell } from '@/components/layout/AppShell';
+import { AudienceInsightsPage } from '@/features/analysis/AudienceInsightsPage';
+import { CompetitorsPage } from '@/features/analysis/CompetitorsPage';
+import { CustomerVoicePage } from '@/features/analysis/CustomerVoicePage';
+import { MarketTrendsPage } from '@/features/analysis/MarketTrendsPage';
 import { CustomerDiscoveryPage } from '@/features/discovery/CustomerDiscoveryPage';
+import { AiInsightsPage } from '@/features/insights/AiInsightsPage';
+import { IntegrationsPage } from '@/features/management/IntegrationsPage';
+import { MonitoredAssetsPage } from '@/features/management/MonitoredAssetsPage';
 import { OpportunitiesPage } from '@/features/opportunities/OpportunitiesPage';
 import { OverviewPage } from '@/features/overview/OverviewPage';
 import { ProductDetailPage } from '@/features/products/ProductDetailPage';
 import { ProductsPage } from '@/features/products/ProductsPage';
-import { RoutePlaceholderPage } from '@/features/shared/RoutePlaceholderPage';
-import { ALL_NAV_ITEMS } from '@/lib/navigation';
-
-const monitoringItem = ALL_NAV_ITEMS.find((item) => item.id === 'monitoring')!;
-const IMPLEMENTED_IDS = new Set(['overview', 'products', 'opportunities', 'discovery']);
+import { ReportsPage } from '@/features/reports/ReportsPage';
+import { SettingsPage } from '@/features/settings/SettingsPage';
+import { ReviewStreamPage } from '@/features/streams/ReviewStreamPage';
+import { SocialStreamPage } from '@/features/streams/SocialStreamPage';
 
 export function App() {
   return (
@@ -17,28 +23,22 @@ export function App() {
       <Route element={<AppShell />}>
         <Route path="/" element={<Navigate to="/overview" replace />} />
         <Route path="/overview" element={<OverviewPage />} />
-        <Route path="/products" element={<ProductsPage />} />
         <Route path="/opportunities" element={<OpportunitiesPage />} />
-        <Route path="/discovery" element={<CustomerDiscoveryPage />} />
-
-        {ALL_NAV_ITEMS.filter((item) => !IMPLEMENTED_IDS.has(item.id)).map((item) => (
-          <Route
-            key={item.path}
-            path={item.path}
-            element={<RoutePlaceholderPage item={item} />}
-          />
-        ))}
-
-        <Route
-          path="/monitoring/stores"
-          element={
-            <RoutePlaceholderPage
-              item={monitoringItem}
-              extraNote="Deep-link tab Stores (/monitoring/stores) untuk manajemen koneksi toko aktif."
-            />
-          }
-        />
+        <Route path="/insights" element={<AiInsightsPage />} />
+        <Route path="/trends" element={<MarketTrendsPage />} />
+        <Route path="/audiences" element={<AudienceInsightsPage />} />
+        <Route path="/products" element={<ProductsPage />} />
         <Route path="/products/:productId" element={<ProductDetailPage />} />
+        <Route path="/voice" element={<CustomerVoicePage />} />
+        <Route path="/competitors" element={<CompetitorsPage />} />
+        <Route path="/discovery" element={<CustomerDiscoveryPage />} />
+        <Route path="/streams/social" element={<SocialStreamPage />} />
+        <Route path="/streams/reviews" element={<ReviewStreamPage />} />
+        <Route path="/monitoring" element={<MonitoredAssetsPage />} />
+        <Route path="/monitoring/stores" element={<MonitoredAssetsPage />} />
+        <Route path="/integrations" element={<IntegrationsPage />} />
+        <Route path="/reports" element={<ReportsPage />} />
+        <Route path="/settings" element={<SettingsPage />} />
         <Route path="*" element={<Navigate to="/overview" replace />} />
       </Route>
     </Routes>
