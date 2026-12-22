@@ -1,0 +1,28 @@
+{
+  "version": "2.28",
+  "children": [
+    {
+      "type": "page",
+      "id": "page",
+      "name": "Stripe"
+    }
+  ],
+  "fileToken": "37c105c7-e2aa-4db7-ae23-148b9709ce9c",
+  "fonts": [
+    {
+      "name": "saans",
+      "url": "fonts/mobbin.com/452072c553b03f8a.woff2",
+      "weight": [
+        100,
+        900
+      ],
+      "axes": [
+        {
+          "tag": "wght",
+          "start": 100,
+          "end": 900
+        }
+      ]
+    }
+  ]
+}

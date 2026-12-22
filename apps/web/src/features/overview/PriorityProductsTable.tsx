@@ -1,3 +1,4 @@
+import { DataTable } from '@/components/ui/DataTable';
 import { useMemo, useState } from 'react';
 import {
   createColumnHelper,
@@ -156,7 +157,7 @@ export function PriorityProductsTable() {
       />
 
       <div className="overflow-x-auto">
-        <table className="w-full min-w-[780px] border-collapse text-[13px]">
+        <DataTable className="w-full min-w-[780px] border-collapse text-[13px]">
           <thead className="sticky top-0 bg-bg-surface text-text-secondary">
             {table.getHeaderGroups().map((headerGroup) => (
               <tr key={headerGroup.id} className="h-9 border-b border-separator">
@@ -216,7 +217,7 @@ export function PriorityProductsTable() {
               </tr>
             ))}
           </tbody>
-        </table>
+        </DataTable>
       </div>
     </Card>
   );

@@ -1,6 +1,8 @@
+import { DataTable } from '@/components/ui/DataTable';
+import { PageHeader, PageTitle } from '@/components/layout/PageHeader';
 import { useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { CheckCircle2, ExternalLink, RefreshCw } from 'lucide-react';
+import { Bell, Building2, CheckCircle2, CreditCard, ExternalLink, RefreshCw, Tags, Users, type LucideIcon } from 'lucide-react';
 import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
 import { Card, CardBody, CardHeader } from '@/components/ui/Card';
@@ -18,12 +20,12 @@ import { formatIdr } from '@/features/products/mockProductsData';
 
 type SettingsTab = 'workspace' | 'brands' | 'members' | 'notifications' | 'billing';
 
-const RAIL: { id: SettingsTab; label: string }[] = [
-  { id: 'workspace', label: 'Workspace' },
-  { id: 'brands', label: 'Brands' },
-  { id: 'members', label: 'Members' },
-  { id: 'notifications', label: 'Notifications' },
-  { id: 'billing', label: 'Billing' },
+const RAIL: { id: SettingsTab; label: string; Icon: LucideIcon }[] = [
+  { id: 'workspace', label: 'Workspace', Icon: Building2 },
+  { id: 'brands', label: 'Brands', Icon: Tags },
+  { id: 'members', label: 'Members', Icon: Users },
+  { id: 'notifications', label: 'Notifications', Icon: Bell },
+  { id: 'billing', label: 'Billing', Icon: CreditCard },
 ];
 
 const BILLING_FLOW: BillingState[] = ['checkout', 'pending', 'open', 'paid', 'review'];
@@ -58,21 +60,21 @@ export function SettingsPage() {
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-wrap items-start justify-between gap-3">
+      <PageHeader>
         <div>
-          <h1 className="text-[24px] font-semibold leading-[1.25] tracking-[-0.02em] text-text-primary">
+          <PageTitle>
             Settings
-          </h1>
+          </PageTitle>
           <p className="mt-1 text-[13px] text-text-secondary">
             Atur Workspace, Brands, Members, Notifications, dan Billing.
           </p>
         </div>
         <Badge tone="simulated">Simulated</Badge>
-      </div>
+      </PageHeader>
 
-      <div className="grid grid-cols-1 md:grid-cols-[200px_1fr] gap-5 items-start">
+      <div className="grid grid-cols-1 md:grid-cols-[188px_minmax(0,1fr)] gap-3 items-start">
         {/* Settings rail */}
-        <nav aria-label="Settings sections" className="flex md:flex-col gap-1 overflow-x-auto md:overflow-visible">
+        <nav aria-label="Settings sections" className="flex gap-1 overflow-x-auto md:flex-col md:overflow-visible md:border-r md:border-separator md:pr-3">
           {RAIL.map((item) => {
             const active = item.id === activeTab;
             return (
@@ -82,12 +84,13 @@ export function SettingsPage() {
                 onClick={() => setTab(item.id)}
                 aria-current={active ? 'page' : undefined}
                 className={[
-                  'shrink-0 rounded-[var(--radius-control)] px-3 py-1.5 text-start text-[13px] cursor-pointer transition-colors',
+                  'flex min-h-11 shrink-0 cursor-pointer items-center gap-2 rounded-[var(--radius-control)] px-2.5 py-1 text-start text-sm md:min-h-8 transition-colors focus-visible:outline-2 focus-visible:outline-border-focus',
                   active
-                    ? 'bg-accent-subtle font-semibold text-text-primary'
+                    ? 'bg-bg-nav-active font-medium text-text-primary'
                     : 'font-medium text-text-secondary hover:bg-bg-sunken hover:text-text-primary',
                 ].join(' ')}
               >
+                <item.Icon aria-hidden="true" className="size-3.5" strokeWidth={1.5} />
                 {item.label}
               </button>
             );
@@ -349,7 +352,7 @@ export function SettingsPage() {
               <Card>
                 <CardHeader title="Past invoices" />
                 <div className="overflow-x-auto">
-                  <table className="w-full min-w-[620px] border-collapse text-[13px]">
+                  <DataTable className="w-full min-w-[620px] border-collapse text-[13px]">
                     <thead className="bg-bg-surface text-text-secondary">
                       <tr className="h-9 border-b border-separator">
                         <th className="px-4 text-start font-medium">Date</th>
@@ -374,7 +377,7 @@ export function SettingsPage() {
                         </tr>
                       ))}
                     </tbody>
-                  </table>
+                  </DataTable>
                 </div>
               </Card>
             </>

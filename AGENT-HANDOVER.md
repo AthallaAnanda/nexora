@@ -1,11 +1,29 @@
 # NEXORA · Agent Handover
 
-Terakhir diperbarui: **20 Desember 2026**
+Terakhir diperbarui: **22 Desember 2026**
 Branch: `main` | Repositori: `/home/athallananda/projects/personal/nexora`
 
 Dokumen ini merangkum status terkini, keputusan terkunci, struktur kode, aturan yang wajib dipatuhi, batasan verifikasi, dan langkah berikutnya agar agent baru dapat langsung melanjutkan pengembangan tanpa membaca ulang seluruh riwayat percakapan.
 
 ---
+
+## Status pengembangan terkini
+
+Gunakan [Master Development Plan](docs/plan.md) dan [matriks requirement](docs/requirement-matrix.md) untuk melanjutkan implementasi. Working tree sudah memiliki backend Go, OpenAPI, workspace login, katalog, ingestion, dan Overview berbasis analysis run. Tahap 6 dimulai dengan Social Stream dan Review Stream yang membaca snapshot Evidence. Terapkan migrasi 030–036 melalui perintah migrasi Nexora. Analysis run dapat memakai mention yang telah diterbitkan oleh adapter native X, TikTok Display, Instagram, dan YouTube. Customer Voice menyimpan tema berbasis aturan frasa dan Social Stream menampilkan kontribusi utas dari snapshot run. Overview Owner menampilkan bukti pesanan, pembatalan penuh, dan kasus terkait dari snapshot. Profil order dengan catalog_store_id dapat memetakan item ke listing toko dan membuka cakupan transaksi per produk atau toko. Kasus retur atau refund dapat muncul pada produk ketika item kasus terhubung ke item pesanan terpetakan. Run yang sudah diterbitkan mempertahankan metadata historisnya.
+
+Feed sosial berlisensi dengan kontrak NEXORA sudah dapat masuk ke analysis run. Terapkan migrasi 037 untuk penarikan konten, 038 untuk profil publik X dan YouTube, 039 untuk bukti paket retur Shopee, 040 untuk rekonsiliasi unit neto, 041–043 untuk pemeriksaan listing, dan 044 untuk kontribusi kreator serta kampanye. Social Stream mengelompokkan atribusi eksplisit dari feed dan membuka mention pendukung pada run yang sama. Customer Voice menangkap pertanyaan ukuran, cara pakai, dan komposisi dari ulasan Shopee, TikTok Shop, dan Tokopedia. Tahap 6 masih memerlukan validasi provider dan ledger aktual. Pengembangan dengan fixture dapat berlanjut ke Market Trends pada Tahap 7. [Status akses provider](docs/source-access.md)
+
+Tahap 7 mencakup Market Trends, benchmark, Audience Insights, dan Opportunity Discovery di workspace login. Fixture Parfum Mini menghasilkan tren 6% → 12% → 6%, permintaan eksplisit 36/300, dan kepuasan aspek 48/60. Terapkan migrasi 045 untuk benchmark percakapan, 046 untuk observasi listing manual, 047 untuk label kebutuhan, 048 untuk pemeriksaan katalog dan Monitor List, 049 untuk segmen pembelian ulang, serta 050 untuk prioritas peluang pada run. Validasi feed transaksi berizin aktual masih terbuka. Tahap 8 mencakup AI Insights, Analysis Library, dan Ask AI. [Master Development Plan](docs/plan.md)
+
+Tahap 8 dimulai dengan Analysis Library dan Saved Results. Migrasi 051 menyimpan laporan SQL beserta konteks dan tautan bukti. Migrasi 052 menambahkan periode relatif, kuota bulanan per workspace, pembatalan, dan retry snapshot dari Analysis Library. Ask AI tersedia untuk pratinjau dan hasil tersimpan dengan provider opsional untuk memilih fokus. Migrasi 053 menambahkan klasifikasi konten opsional dengan persetujuan pemilik, hitungan SQL, dan Evidence per label. Evaluator macro-F1 tersedia. Uji penerimaan masih memerlukan set held-out berisi minimal 60 mention berlabel manusia. [Master Development Plan](docs/plan.md#8--ai-insights-analysis-library-dan-ask-ai)
+
+Tahap 9 dimulai dengan Customer Discovery di workspace login. Terapkan migrasi 054 untuk koreksi Buying Intent. Pencarian membaca snapshot sumber berizin, menginterpretasikan filter Indonesia, menampilkan kandidat SKU, dan menyediakan mode kata kunci untuk pembanding alias. Migrasi 055 menghubungkan penugasan di Customer Discovery ke Sales Admin Inbox, termasuk pengalihan tugas, pengelolaan grant toko, dan pengecekan izin sumber. Migrasi 056 mencatat respons manusia pertama, verifikasi rujukan manual, dan metrik respons untuk tugas pada snapshot. Migrasi 057 menambahkan catatan internal dan @mention dengan status baca per penerima serta akses sesuai tugas dan izin sumber. Migrasi 058 menambahkan pencarian hybrid berbasis pgvector, indeks embeddings atas persetujuan Owner, fallback alias, dan evaluator pencarian offline. Migrasi 059 menambahkan sinkronisasi balasan manusia terverifikasi dari feed sosial berlisensi yang terikat ke akun dan toko. Penerimaan Tahap 9 masih menunggu audit relevansi dengan data aktual berlabel dan validasi feed produksi. [Master Development Plan](docs/plan.md#9--customer-discovery-dan-sales-admin)
+
+Tahap 10 dimulai dengan Decisions di AI Insights. Migrasi 060 menyimpan usulan dari Saved Results dan prioritas peluang tersimpan dengan baseline serta Evidence dari snapshot awal. Owner menyetujui dan mengelola keputusan. Owner atau petugas yang ditunjuk mencatat pelaksanaan dan koreksi, dengan versi perubahan serta tanggal hari penuh pertama. Migrasi 061 menyimpan evaluasi Owner dari snapshot sebanding dan menandai hasil lama setelah koreksi. Migrasi 062 menambahkan perbandingan toko di Reports, saved views pribadi, izin ekspor Editor, dan CSV snapshot melalui River. Migrasi 063 menambahkan jadwal pemeriksaan snapshot, riwayat, dan notifikasi dalam aplikasi. Migrasi 064 menambahkan snapshot Market terjadwal melalui pipeline analisis dengan reservasi kuota dan pembatalan terhubung. Migrasi 065 menambahkan email opsional dan riwayat status SMTP per penerima. Migrasi 066 menambahkan pengingat dalam aplikasi untuk tugas, evaluasi, dan kuota analisis. Pengingat renewal memerlukan data langganan Tahap 11. [Master Development Plan](docs/plan.md#10--decisions-reporting-dan-automation)
+
+Tahap 11 dimulai dengan migrasi 067, Pricing, dan Settings → Billing. Petugas bisa mencatat penawaran workspace dan memberi akses pilot melalui perintah internal. Kapasitas periode efektif dipakai oleh pembatas katalog, penerimaan anggota, dan reservasi analisis. Migrasi 068 menambahkan checkout DOKU untuk invoice workspace simulasi, rekonsiliasi Check Status, dan grant akses setelah verifikasi. Migrasi 069 menambahkan verifikasi petugas untuk invoice sandbox dengan audit bukti. Lanjutkan dengan uji langsung DOKU sandbox dan perubahan paket. [Master Development Plan](docs/plan.md#11--billing-dan-subscription)
+
+Bagian berikut mencatat handover pada baseline commit 16c9ad7.
 
 ## 1. Ringkasan Status & Git History
 
@@ -116,7 +134,7 @@ Yang **belum diverifikasi / catatan teknis**:
 3. **Konsistensi publikasi (`analysis run`)**: Overview, drill-down Evidence, export, dan Decisions harus terikat pada `run_id` yang sama.
 4. **Integritas bukti & teks sumber**: jangan memodifikasi teks asli kutipan pelanggan; koreksi manusia disimpan terpisah. Jika izin dicabut, jangan tampilkan teks atau metadata sumber.
 5. **Kejujuran data kosong**: `null` / pembagi nol tidak boleh dirender sebagai `0` atau `0%`; gunakan `Insufficient Data`, `Unavailable`, atau `—` (field tidak disediakan sumber).
-6. **Pembayaran DOKU**: redirect browser hanya memicu `GET` status invoice. Hanya webhook terverifikasi signature / rekonsiliasi `Check Status` di backend yang dapat memberi grant periode (idempotent, maksimal 1 grant per periode).
+6. **Pembayaran DOKU**: redirect browser hanya membaca status invoice. Webhook dengan tanda tangan valid menjadwalkan rekonsiliasi `Check Status`. Backend memberi akses maksimal sekali per periode setelah rekonsiliasi berhasil.
 
 ---
 
@@ -129,7 +147,7 @@ Yang **belum diverifikasi / catatan teknis**:
 2. **Tahap 2 Alur Pertama End-to-End**:
    - `catalog` + `ingestion` + `intelligence` untuk fixture `Serum A` (`70` unit, `11` review, rating `3.7`, `1/20` → `4/20`).
    - Ganti mock data `Overview`, `Products`, dan `EvidenceDrawer` di `apps/web/` dengan TanStack Query + OpenAPI client.
-3. **Validasi Dini Sandbox DOKU** (`billing` module + `POST /webhooks/doku` + idempotensi + Check Status reconciliation).
+3. **Validasi Sandbox DOKU** melalui `POST /api/webhooks/doku` dan Check Status dengan akun sandbox.
 4. **Dashboard Internal NEXORA** (di luar sidebar pelanggan: Acquisition Funnel, Pilot Progress, North Star, Health, Pilot Outcome, Renewal Rate) dan **QA browser** pada `apps/web/`.
 
 ### Keputusan Terbuka yang Perlu Dikonfirmasi User

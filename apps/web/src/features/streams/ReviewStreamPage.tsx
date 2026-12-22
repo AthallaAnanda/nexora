@@ -1,5 +1,7 @@
+import { PageHeader, PageTitle } from '@/components/layout/PageHeader';
 import { useMemo, useState } from 'react';
-import { Star } from 'lucide-react';
+import { DataTable } from '@/components/ui/DataTable';
+import { StreamActivity } from './StreamActivity';
 import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
 import { Card, CardHeader } from '@/components/ui/Card';
@@ -32,17 +34,17 @@ export function ReviewStreamPage() {
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-wrap items-start justify-between gap-3">
+      <PageHeader>
         <div>
-          <h1 className="text-[24px] font-semibold leading-[1.25] tracking-[-0.02em] text-text-primary">
+          <PageTitle>
             Review Stream
-          </h1>
+          </PageTitle>
           <p className="mt-1 text-[13px] text-text-secondary">
             Periksa review marketplace berdasarkan produk, toko, rating, varian, dan periode.
           </p>
         </div>
         <Badge tone="simulated">Simulated</Badge>
-      </div>
+      </PageHeader>
 
       <div className="flex flex-wrap items-center gap-2">
         <select aria-label="Filter by product" value={product} onChange={(e) => setProduct(e.target.value)} className="h-8 rounded-[var(--radius-control)] border border-border-input bg-bg-page px-2.5 text-base sm:text-[13px] text-text-primary">
@@ -84,62 +86,50 @@ export function ReviewStreamPage() {
           </div>
         </Card>
 
-        <div className="lg:col-span-2 space-y-3">
-          {rows.length === 0 ? (
-            <Card>
-              <p className="p-6 text-[13px] text-text-muted">Tidak ada review pada filter ini.</p>
-            </Card>
-          ) : (
-            rows.map((r) => (
-              <Card key={r.id}>
-                <div className="space-y-2 p-4">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="inline-flex items-center gap-0.5" aria-label={`${r.rating} out of 5 stars`}>
-                      {[1, 2, 3, 4, 5].map((n) => (
-                        <Star
-                          key={n}
-                          className={['size-3.5', n <= r.rating ? 'fill-current text-text-primary' : 'text-border-default'].join(' ')}
-                          strokeWidth={1.5}
-                        />
-                      ))}
-                    </span>
-                    <span className="text-[11px] text-text-muted">{r.postedAt}</span>
-                  </div>
-                  {r.text ? (
-                    <p className="text-[14px] leading-[1.5] text-text-primary text-pretty">{r.text}</p>
-                  ) : (
-                    <p className="text-[13px] italic text-text-muted">Rating only · no review text provided.</p>
-                  )}
-                  <div className="flex flex-wrap items-center justify-between gap-2 border-t border-separator pt-2 text-[12px] text-text-muted">
-                    <span>
-                      <span className="font-medium text-text-secondary">{r.productName}</span> · {r.storeName} ·{' '}
-                      {r.variant ?? 'No variant'} · {r.reviewer}
-                    </span>
-                    <Button
-                      variant="secondary"
-                      size="sm"
-                      onClick={(event) =>
-                        openEvidence(
-                          {
-                            cardId: `review-${r.id}`,
-                            title: `${r.productName} · ${r.rating}★`,
-                            originPage: 'Review Stream',
-                            runId,
-                            denominatorLabel: `1 review · ${r.storeName}`,
-                            records: getEvidenceByIds(r.evidenceIds),
-                          },
-                          event.currentTarget,
-                        )
-                      }
-                    >
-                      View Evidence
-                    </Button>
-                  </div>
-                </div>
-              </Card>
-            ))
-          )}
-        </div>
+        <Card className="min-w-0 lg:col-span-2">
+          <CardHeader title="Reviews" subtitle={`${total} records`} />
+          <StreamActivity rows={rows} />
+          <div className="overflow-x-auto">
+            <DataTable className="min-w-[630px] text-left">
+              <thead>
+                <tr>
+                  <th scope="col">Date</th>
+                  <th scope="col">Product / Store</th>
+                  <th scope="col" className="text-right">Rating</th>
+                  <th scope="col">Review</th>
+                  <th scope="col" className="text-right">Evidence</th>
+                </tr>
+              </thead>
+              <tbody>
+                {rows.length === 0 && <tr><td colSpan={5} className="text-center text-text-muted">Tidak ada review pada filter ini.</td></tr>}
+                {rows.map((r) => (
+                  <tr key={r.id}>
+                    <td className="whitespace-nowrap text-text-muted">{r.postedAt}</td>
+                    <td>
+                      <p className="font-medium">{r.productName}</p>
+                      <p className="text-xs text-text-muted">{r.storeName} · {r.variant ?? 'No variant'}</p>
+                    </td>
+                    <td className="text-right tabular-nums" aria-label={`${r.rating} out of 5 stars`}>{r.rating}★</td>
+                    <td>
+                      <p>{r.text || 'Rating only · no review text provided.'}</p>
+                      <p className="text-xs text-text-muted">{r.reviewer}</p>
+                    </td>
+                    <td className="text-right">
+                      <Button onClick={(event) => openEvidence({
+                        cardId: `review-${r.id}`,
+                        title: `${r.productName} · ${r.rating}★`,
+                        originPage: 'Review Stream',
+                        runId,
+                        denominatorLabel: `1 review · ${r.storeName}`,
+                        records: getEvidenceByIds(r.evidenceIds),
+                      }, event.currentTarget)}>View Evidence</Button>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </DataTable>
+          </div>
+        </Card>
       </div>
     </div>
   );

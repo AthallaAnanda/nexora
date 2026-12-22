@@ -1,3 +1,5 @@
+import { DataTable } from '@/components/ui/DataTable';
+import { PageHeader, PageTitle } from '@/components/layout/PageHeader';
 import { useState } from 'react';
 import { AlertTriangle } from 'lucide-react';
 import { Badge } from '@/components/ui/Badge';
@@ -13,11 +15,11 @@ export function CompetitorsPage() {
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-wrap items-start justify-between gap-3">
+      <PageHeader>
         <div>
-          <h1 className="text-[24px] font-semibold leading-[1.25] tracking-[-0.02em] text-text-primary">
+          <PageTitle>
             Competitors
-          </h1>
+          </PageTitle>
           <p className="mt-1 text-[13px] text-text-secondary">
             Perbandingan persepsi publik terhadap produk sejenis pada periode dan platform setara.
           </p>
@@ -34,7 +36,7 @@ export function CompetitorsPage() {
             <option value="Peer Travel Bottle 15 ml">Peer Travel Bottle 15 ml (size mismatch)</option>
           </select>
         </div>
-      </div>
+      </PageHeader>
 
       <div className="flex flex-wrap items-center gap-2 rounded-[var(--radius-card)] border border-warning-border bg-warning-subtle px-3.5 py-2.5 text-[12px] text-warning-text">
         <AlertTriangle className="size-4 shrink-0" strokeWidth={1.5} />
@@ -52,7 +54,7 @@ export function CompetitorsPage() {
           subtitle="Sumber setara · Shopee & TikTok Shop · Last 28 days"
         />
         <div className="overflow-x-auto">
-          <table className="w-full min-w-[740px] border-collapse text-[13px]">
+          <DataTable className="w-full min-w-[740px] border-collapse text-[13px]">
             <thead className="bg-bg-surface text-text-secondary">
               <tr className="h-9 border-b border-separator">
                 <th className="px-4 text-start font-medium">Aspect</th>
@@ -99,7 +101,7 @@ export function CompetitorsPage() {
                 </tr>
               ))}
             </tbody>
-          </table>
+          </DataTable>
         </div>
         <CardBody className="border-t border-separator bg-bg-surface py-2.5 text-[12px] text-text-muted">
           Bukti kompetitor yang kosong tidak pernah dianggap sebagai celah pasar (OPP-01).

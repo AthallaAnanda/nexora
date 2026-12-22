@@ -1,3 +1,6 @@
+import { StreamActivity } from './StreamActivity';
+import { DataTable } from '@/components/ui/DataTable';
+import { PageHeader, PageTitle } from '@/components/layout/PageHeader';
 import { useMemo, useState } from 'react';
 import {
   createColumnHelper,
@@ -134,64 +137,65 @@ export function SocialStreamPage() {
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-wrap items-start justify-between gap-3">
+      <PageHeader>
         <div>
-          <h1 className="text-[24px] font-semibold leading-[1.25] tracking-[-0.02em] text-text-primary">
+          <PageTitle>
             Social Stream
-          </h1>
+          </PageTitle>
           <p className="mt-1 text-[13px] text-text-secondary">
             Telusuri post, komentar, akun, dan engagement sampai ke rekaman sumber.
           </p>
         </div>
         <Badge tone="simulated">Simulated</Badge>
-      </div>
-
-      <div className="flex flex-wrap items-center gap-2">
-        <SegmentedControl
-          ariaLabel="Content type"
-          value={kind}
-          options={[
-            { value: 'all', label: 'All' },
-            { value: 'reply', label: 'Replies' },
-          ]}
-          onChange={setKind}
-          size="xs"
-        />
-        <select
-          aria-label="Filter by platform"
-          value={platform}
-          onChange={(e) => setPlatform(e.target.value as 'all' | SocialPlatform)}
-          className="h-8 rounded-[var(--radius-control)] border border-border-input bg-bg-page px-2.5 text-base sm:text-[13px] text-text-primary"
-        >
-          <option value="all">All platforms</option>
-          <option value="TikTok">TikTok</option>
-          <option value="Instagram">Instagram</option>
-          <option value="X">X</option>
-        </select>
-        <select
-          aria-label="Filter by sentiment"
-          value={sentiment}
-          onChange={(e) => setSentiment(e.target.value as 'all' | StreamSentiment)}
-          className="h-8 rounded-[var(--radius-control)] border border-border-input bg-bg-page px-2.5 text-base sm:text-[13px] text-text-primary"
-        >
-          <option value="all">All sentiment</option>
-          <option value="positive">Positive</option>
-          <option value="neutral">Neutral</option>
-          <option value="negative">Negative</option>
-        </select>
-        <span className="ml-auto tabular-nums text-[12px] text-text-muted">{data.length} records</span>
-      </div>
+      </PageHeader>
 
       <Card>
+        <div className="flex flex-wrap items-center gap-2 p-2">
+          <SegmentedControl
+            ariaLabel="Content type"
+            value={kind}
+            options={[
+              { value: 'all', label: 'All' },
+              { value: 'reply', label: 'Replies' },
+            ]}
+            onChange={setKind}
+            size="xs"
+          />
+          <select
+            aria-label="Filter by platform"
+            value={platform}
+            onChange={(e) => setPlatform(e.target.value as 'all' | SocialPlatform)}
+            className="min-h-11 md:min-h-[var(--workspace-control-height)] rounded-[var(--radius-control)] border border-border-input bg-bg-page px-2.5 text-base sm:text-[13px] text-text-primary"
+          >
+            <option value="all">All platforms</option>
+            <option value="TikTok">TikTok</option>
+            <option value="Instagram">Instagram</option>
+            <option value="X">X</option>
+          </select>
+          <select
+            aria-label="Filter by sentiment"
+            value={sentiment}
+            onChange={(e) => setSentiment(e.target.value as 'all' | StreamSentiment)}
+            className="min-h-11 md:min-h-[var(--workspace-control-height)] rounded-[var(--radius-control)] border border-border-input bg-bg-page px-2.5 text-base sm:text-[13px] text-text-primary"
+          >
+            <option value="all">All sentiment</option>
+            <option value="positive">Positive</option>
+            <option value="neutral">Neutral</option>
+            <option value="negative">Negative</option>
+          </select>
+          <span className="ml-auto tabular-nums text-[12px] text-text-muted">{data.length} records</span>
+        </div>
+        <StreamActivity rows={data} />
         <div className="overflow-x-auto">
-          <table className="w-full min-w-[980px] border-collapse text-[13px]">
+          <DataTable className="w-full min-w-[980px] border-collapse text-[13px]">
             <thead className="bg-bg-surface text-text-secondary">
               {table.getHeaderGroups().map((hg) => (
                 <tr key={hg.id} className="h-9 border-b border-separator">
                   {hg.headers.map((h) => {
                     const isNum = numeric.has(h.id);
+                    const sort = h.column.getIsSorted();
                     return (
-                      <th key={h.id} className={['px-4 font-medium whitespace-nowrap', isNum ? 'text-end' : 'text-start'].join(' ')}>
+                      <th key={h.id} aria-sort={sort === 'asc' ? 'ascending' : sort === 'desc' ? 'descending' : undefined} className={['px-4 font-medium whitespace-nowrap', isNum ? 'text-end' : 'text-start'].join(' ')}>
                         {h.isPlaceholder ? null : h.column.getCanSort() ? (
                           <button
                             type="button"
@@ -232,7 +236,7 @@ export function SocialStreamPage() {
                 ))
               )}
             </tbody>
-          </table>
+          </DataTable>
         </div>
       </Card>
       <p className="text-[12px] text-text-muted">

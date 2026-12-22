@@ -1,3 +1,5 @@
+import { DataTable } from '@/components/ui/DataTable';
+import { PageHeader, PageTitle } from '@/components/layout/PageHeader';
 import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
 import { Card, CardHeader } from '@/components/ui/Card';
@@ -10,17 +12,17 @@ export function CustomerVoicePage() {
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-wrap items-start justify-between gap-3">
+      <PageHeader>
         <div>
-          <h1 className="text-[24px] font-semibold leading-[1.25] tracking-[-0.02em] text-text-primary">
+          <PageTitle>
             Customer Voice
-          </h1>
+          </PageTitle>
           <p className="mt-1 text-[13px] text-text-secondary">
             Bandingkan tema dan sentimen antarproduk dengan pemisahan motivasi membeli vs keluhan mutu (COM-12).
           </p>
         </div>
         <Badge tone="simulated">Simulated</Badge>
-      </div>
+      </PageHeader>
 
       <div className="rounded-[var(--radius-card)] border border-separator bg-bg-surface px-3.5 py-2.5 text-[12px] text-text-secondary">
         <span className="font-semibold text-text-primary">Return caveat (COM-13):</span>{' '}
@@ -33,7 +35,7 @@ export function CustomerVoicePage() {
           subtitle="Klik View Evidence untuk membuka ulasan atau mention pendukung."
         />
         <div className="overflow-x-auto">
-          <table className="w-full min-w-[780px] border-collapse text-[13px]">
+          <DataTable className="w-full min-w-[780px] border-collapse text-[13px]">
             <thead className="bg-bg-surface text-text-secondary">
               <tr className="h-9 border-b border-separator">
                 <th className="px-4 text-start font-medium">Theme</th>
@@ -101,7 +103,7 @@ export function CustomerVoicePage() {
                 </tr>
               ))}
             </tbody>
-          </table>
+          </DataTable>
         </div>
       </Card>
     </div>

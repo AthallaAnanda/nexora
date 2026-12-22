@@ -1,3 +1,5 @@
+import { DataTable } from '@/components/ui/DataTable';
+import { PageHeader, PageTitle } from '@/components/layout/PageHeader';
 import { useState } from 'react';
 import { Lock } from 'lucide-react';
 import { Badge } from '@/components/ui/Badge';
@@ -15,17 +17,17 @@ export function AudienceInsightsPage() {
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-wrap items-start justify-between gap-3">
+      <PageHeader>
         <div>
-          <h1 className="text-[24px] font-semibold leading-[1.25] tracking-[-0.02em] text-text-primary">
+          <PageTitle>
             Audience Insights
-          </h1>
+          </PageTitle>
           <p className="mt-1 text-[13px] text-text-secondary">
             Bandingkan kebutuhan dari percakapan dan buka Customer Segments untuk data transaksi berizin.
           </p>
         </div>
         <Badge tone="simulated">Simulated</Badge>
-      </div>
+      </PageHeader>
 
       <div className="border-b border-separator">
         <div role="tablist" aria-label="Audience views" className="flex items-center gap-5">
@@ -146,7 +148,7 @@ export function AudienceInsightsPage() {
                 subtitle="Diduping per ID pesanan & ID pelanggan stabil dalam satu sumber toko."
               />
               <div className="overflow-x-auto">
-                <table className="w-full border-collapse text-[13px]">
+                <DataTable className="w-full border-collapse text-[13px]">
                   <thead className="bg-bg-surface text-text-secondary">
                     <tr className="h-9 border-b border-separator">
                       <th className="px-4 text-start font-medium">Segment</th>
@@ -165,7 +167,7 @@ export function AudienceInsightsPage() {
                       </tr>
                     ))}
                   </tbody>
-                </table>
+                </DataTable>
               </div>
             </Card>
           )}

@@ -1,9 +1,10 @@
+import { DataTable } from '@/components/ui/DataTable';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { AlertTriangle, Info } from 'lucide-react';
 import { Badge } from '@/components/ui/Badge';
 import { Card, CardBody, CardHeader } from '@/components/ui/Card';
 import { SegmentedControl } from '@/components/ui/SegmentedControl';
-import { echarts, NEXORA_CHART_COLORS } from '@/lib/echarts-theme';
+import { CHART_AXIS_LABEL, CHART_GRID_LINE, CHART_TEXT_STYLE, CHART_TOOLTIP, echarts, NEXORA_CHART_COLORS } from '@/lib/echarts-theme';
 import { TREND_SERIES } from '@/features/overview/mockData';
 
 type ViewMode = 'chart' | 'table';
@@ -19,7 +20,7 @@ const UNIT_OPTIONS = [
   { value: 'count', label: 'Count' },
 ] as const;
 
-export function TrendChartCard() {
+export function TrendChartCard({ compact = false }: { compact?: boolean }) {
   const [viewMode, setViewMode] = useState<ViewMode>('chart');
   const [unitMode, setUnitMode] = useState<UnitMode>('percentage');
   const [excludeDominantThread, setExcludeDominantThread] = useState(false);
@@ -54,23 +55,18 @@ export function TrendChartCard() {
     );
 
     chart.setOption({
+      textStyle: CHART_TEXT_STYLE,
       animationDuration: 240,
-      grid: { top: 24, right: 16, bottom: 28, left: 44 },
+      grid: { top: 12, right: 16, bottom: 48, left: 44 },
       tooltip: {
         trigger: 'axis',
-        backgroundColor: NEXORA_CHART_COLORS.tooltipBg,
-        borderWidth: 0,
-        textStyle: {
-          color: NEXORA_CHART_COLORS.tooltipText,
-          fontSize: 12,
-          fontFamily: 'Inter, sans-serif',
-        },
+        ...CHART_TOOLTIP,
         valueFormatter: (value: number | string) =>
           unitMode === 'percentage' ? `${value}%` : `${value} mentions`,
       },
       legend: {
-        top: 0,
-        right: 0,
+        left: 0,
+        bottom: 0,
         itemWidth: 12,
         itemHeight: 2,
         textStyle: { color: NEXORA_CHART_COLORS.axisText, fontSize: 12 },
@@ -81,11 +77,11 @@ export function TrendChartCard() {
         boundaryGap: false,
         axisLine: { lineStyle: { color: NEXORA_CHART_COLORS.gridline } },
         axisTick: { show: false },
-        axisLabel: { color: NEXORA_CHART_COLORS.axisText, fontSize: 11 },
+        axisLabel: { ...CHART_AXIS_LABEL },
       },
       yAxis: {
         type: 'value',
-        splitLine: { lineStyle: { color: NEXORA_CHART_COLORS.gridline } },
+        splitLine: CHART_GRID_LINE,
         axisLabel: {
           color: NEXORA_CHART_COLORS.axisText,
           fontSize: 11,
@@ -140,10 +136,10 @@ export function TrendChartCard() {
   }, [viewMode, unitMode, excludeDominantThread]);
 
   return (
-    <Card>
+    <Card className={compact ? 'min-w-0 border-transparent bg-bg-navigation' : undefined}>
       <CardHeader
         title="Category topic trend: Mini / travel size demand"
-        subtitle="Denominator: percakapan unik relevan pada kategori dan kanal sama (TREND-01, TREND-02). Pita abu-abu menandai rentang referensi 5%–7%."
+        subtitle="Denominator: percakapan unik relevan pada kategori dan kanal sama (TREND-01, TREND-02). Pita referensi menandai rentang referensi 5%–7%."
         actions={
           <>
             <SegmentedControl<UnitMode>
@@ -164,36 +160,19 @@ export function TrendChartCard() {
         }
       />
 
-      <CardBody className="space-y-3">
-        <div className="flex flex-wrap items-center justify-between gap-2 rounded-[var(--radius-control)] border border-warning-border bg-warning-subtle px-3 py-2">
-          <div className="flex flex-wrap items-center gap-2 text-[12px] text-warning-text">
-            <AlertTriangle className="size-4 shrink-0" strokeWidth={1.5} />
-            <span className="font-semibold">Concentrated in 1 thread</span>
-            <span className="text-text-secondary">
-              {summary.headline} &middot; {summary.note}
-            </span>
-          </div>
-          <label className="inline-flex cursor-pointer items-center gap-1.5 text-[12px] font-medium text-text-primary">
-            <input
-              type="checkbox"
-              checked={excludeDominantThread}
-              onChange={(e) => setExcludeDominantThread(e.target.checked)}
-              className="size-3.5 accent-accent-solid"
-            />
-            <span>Exclude Video V</span>
-          </label>
-        </div>
+      <CardBody className={compact ? 'space-y-2 p-3' : 'space-y-3'}>
 
         {viewMode === 'chart' ? (
           <div
+            key="chart"
             ref={chartContainerRef}
-            className="h-[260px] w-full"
+            className={compact ? 'h-36 w-full' : 'h-[260px] w-full'}
             role="img"
             aria-label={`Line chart comparing current and previous period mini-size topic ${unitMode}`}
           />
         ) : (
-          <div className="overflow-x-auto rounded-[var(--radius-control)] border border-separator">
-            <table className="w-full border-collapse text-[13px]">
+          <div key="table" className="overflow-x-auto rounded-[var(--radius-control)] border border-separator">
+            <DataTable className="w-full border-collapse text-[13px]">
               <thead className="bg-bg-surface text-text-secondary">
                 <tr className="h-9 border-b border-separator">
                   <th className="px-3 text-start font-medium">Day</th>
@@ -220,9 +199,27 @@ export function TrendChartCard() {
                   </tr>
                 ))}
               </tbody>
-            </table>
+            </DataTable>
           </div>
         )}
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-[var(--radius-control)] border border-warning-border bg-warning-subtle px-3 py-2">
+          <div className="flex flex-wrap items-center gap-2 text-[12px] text-warning-text">
+            <AlertTriangle className="size-4 shrink-0" strokeWidth={1.5} />
+            <span className="font-semibold">Concentrated in 1 thread</span>
+            <span className="text-text-secondary">
+              {summary.headline} &middot; {summary.note}
+            </span>
+          </div>
+          <label className="inline-flex cursor-pointer items-center gap-1.5 text-[12px] font-medium text-text-primary">
+            <input
+              type="checkbox"
+              checked={excludeDominantThread}
+              onChange={(e) => setExcludeDominantThread(e.target.checked)}
+              className="size-3.5 accent-accent-solid"
+            />
+            <span>Exclude Video V</span>
+          </label>
+        </div>
 
         <div className="flex flex-wrap items-center justify-between gap-2 pt-1 text-[12px] text-text-muted">
           <span className="inline-flex items-center gap-1.5">

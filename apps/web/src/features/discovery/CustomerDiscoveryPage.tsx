@@ -1,3 +1,4 @@
+import { PageHeader, PageTitle } from '@/components/layout/PageHeader';
 import { useMemo, useState } from 'react';
 import {
   AlertTriangle,
@@ -118,11 +119,11 @@ export function CustomerDiscoveryPage() {
   return (
     <div className="space-y-4">
       {/* Header */}
-      <div className="flex flex-wrap items-start justify-between gap-3">
+      <PageHeader>
         <div>
-          <h1 className="text-[24px] font-semibold leading-[1.25] tracking-[-0.02em] text-text-primary">
+          <PageTitle>
             Customer Discovery
-          </h1>
+          </PageTitle>
           <p className="mt-1 text-[13px] text-text-secondary">
             Antrean respons berdasarkan <span className="font-medium text-text-primary">Assignment Status</span>. Waktu jawaban dipisahkan dari waktu pencatatan (DISC-04).
           </p>
@@ -144,7 +145,7 @@ export function CustomerDiscoveryPage() {
             size="xs"
           />
         </div>
-      </div>
+      </PageHeader>
 
       {/* Role restriction notice (CAT-12) */}
       {rolePreview === 'sales-admin' ? (

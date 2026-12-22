@@ -1,3 +1,4 @@
+import { DataTable } from '@/components/ui/DataTable';
 import { useEffect, useRef, useState } from 'react';
 import { AlertCircle } from 'lucide-react';
 import { Badge } from '@/components/ui/Badge';
@@ -10,7 +11,7 @@ import {
   CATALOG_STATUS_META,
   type OpportunityItem,
 } from '@/features/opportunities/mockOpportunitiesData';
-import { echarts, NEXORA_CHART_COLORS } from '@/lib/echarts-theme';
+import { CHART_AXIS_LABEL, CHART_GRID_LINE, CHART_TEXT_STYLE, CHART_TOOLTIP, echarts, NEXORA_CHART_COLORS } from '@/lib/echarts-theme';
 
 export interface OpportunityMatrixCardProps {
   items: OpportunityItem[];
@@ -30,17 +31,12 @@ export function OpportunityMatrixCard({ items }: OpportunityMatrixCardProps) {
     const chart = echarts.init(chartRef.current);
 
     chart.setOption({
+      textStyle: CHART_TEXT_STYLE,
       animationDuration: 240,
       grid: { top: 28, right: 28, bottom: 44, left: 54 },
       tooltip: {
         trigger: 'item',
-        backgroundColor: NEXORA_CHART_COLORS.tooltipBg,
-        borderWidth: 0,
-        textStyle: {
-          color: NEXORA_CHART_COLORS.tooltipText,
-          fontSize: 12,
-          fontFamily: 'Inter, sans-serif',
-        },
+        ...CHART_TOOLTIP,
         formatter: (params: { data: { item: OpportunityItem } }) => {
           const it = params.data.item;
           return [
@@ -59,8 +55,8 @@ export function OpportunityMatrixCard({ items }: OpportunityMatrixCardProps) {
         min: 0,
         max: 24,
         nameTextStyle: { color: NEXORA_CHART_COLORS.axisText, fontSize: 11 },
-        axisLabel: { color: NEXORA_CHART_COLORS.axisText, fontSize: 11, formatter: '{value}%' },
-        splitLine: { lineStyle: { color: NEXORA_CHART_COLORS.gridline } },
+        axisLabel: { ...CHART_AXIS_LABEL, formatter: '{value}%' },
+        splitLine: CHART_GRID_LINE,
       },
       yAxis: {
         type: 'value',
@@ -70,8 +66,8 @@ export function OpportunityMatrixCard({ items }: OpportunityMatrixCardProps) {
         min: 40,
         max: 100,
         nameTextStyle: { color: NEXORA_CHART_COLORS.axisText, fontSize: 11 },
-        axisLabel: { color: NEXORA_CHART_COLORS.axisText, fontSize: 11, formatter: '{value}%' },
-        splitLine: { lineStyle: { color: NEXORA_CHART_COLORS.gridline } },
+        axisLabel: { ...CHART_AXIS_LABEL, formatter: '{value}%' },
+        splitLine: CHART_GRID_LINE,
       },
       series: [
         {
@@ -148,14 +144,15 @@ export function OpportunityMatrixCard({ items }: OpportunityMatrixCardProps) {
       <CardBody className="space-y-4">
         {viewMode === 'chart' ? (
           <div
+            key="chart"
             ref={chartRef}
             className="h-[300px] w-full"
             role="img"
             aria-label="Scatter plot mapping opportunity demand share against aspect satisfaction"
           />
         ) : (
-          <div className="overflow-x-auto rounded-[var(--radius-control)] border border-separator">
-            <table className="w-full min-w-[700px] border-collapse text-[13px]">
+          <div key="table" className="overflow-x-auto rounded-[var(--radius-control)] border border-separator">
+            <DataTable className="w-full min-w-[700px] border-collapse text-[13px]">
               <thead className="bg-bg-surface text-text-secondary">
                 <tr className="h-9 border-b border-separator">
                   <th className="px-3 text-start font-medium">Opportunity</th>
@@ -213,7 +210,7 @@ export function OpportunityMatrixCard({ items }: OpportunityMatrixCardProps) {
                   );
                 })}
               </tbody>
-            </table>
+            </DataTable>
           </div>
         )}
 

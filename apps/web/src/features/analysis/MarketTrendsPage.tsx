@@ -1,3 +1,5 @@
+import { DataTable } from '@/components/ui/DataTable';
+import { PageHeader, PageTitle } from '@/components/layout/PageHeader';
 import { AlertTriangle, ArrowRight, CheckCircle2, HelpCircle } from 'lucide-react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { Badge } from '@/components/ui/Badge';
@@ -15,11 +17,11 @@ export function MarketTrendsPage() {
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-wrap items-start justify-between gap-3">
+      <PageHeader>
         <div>
-          <h1 className="text-[24px] font-semibold leading-[1.25] tracking-[-0.02em] text-text-primary">
+          <PageTitle>
             Market Trends
-          </h1>
+          </PageTitle>
           <p className="mt-1 text-[13px] text-text-secondary">
             Perubahan topik di luar nama brand dalam kategori terpantau beserta status konsentrasi utas dominan.
           </p>
@@ -33,7 +35,7 @@ export function MarketTrendsPage() {
             </Button>
           </Link>
         </div>
-      </div>
+      </PageHeader>
 
       <TrendChartCard />
 
@@ -43,7 +45,7 @@ export function MarketTrendsPage() {
           subtitle="Jumlah absolut dan pangsa kategori wajib dibaca bersamaan (TREND-01). Tanpa ID utas, konsentrasi ditandai belum terukur (TREND-02)."
         />
         <div className="overflow-x-auto">
-          <table className="w-full min-w-[820px] border-collapse text-[13px]">
+          <DataTable className="w-full min-w-[820px] border-collapse text-[13px]">
             <thead className="bg-bg-surface text-text-secondary">
               <tr className="h-9 border-b border-separator">
                 <th className="px-4 text-start font-medium">Topic</th>
@@ -115,7 +117,7 @@ export function MarketTrendsPage() {
                 </tr>
               ))}
             </tbody>
-          </table>
+          </DataTable>
         </div>
       </Card>
     </div>

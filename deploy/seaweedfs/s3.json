@@ -1,0 +1,9 @@
+{
+  "identities": [
+    {
+      "name": "nexora-local",
+      "credentials": [{"accessKey": "nexora", "secretKey": "nexora_local_storage"}],
+      "actions": ["Admin", "Read", "List", "Tagging", "Write"]
+    }
+  ]
+}

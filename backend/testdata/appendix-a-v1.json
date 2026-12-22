@@ -1,0 +1,21 @@
+{
+  "data_mode": "simulated",
+  "brand": "Luma",
+  "product": "Serum A",
+  "timezone": "Asia/Jakarta",
+  "periods": {
+    "previous": {"from": "2026-12-01", "through": "2026-12-07"},
+    "current": {"from": "2026-12-08", "through": "2026-12-14"}
+  },
+  "expected_units_by_sku": [
+    {"store_id": "shopee_luma", "sku": "SA-15", "variant_ml": 15, "units": 24},
+    {"store_id": "shopee_luma", "sku": "SA-30", "variant_ml": 30, "units": 16},
+    {"store_id": "tiktokshop_luma", "sku": "LUMA-SA15", "variant_ml": 15, "units": 20},
+    {"store_id": "tiktokshop_luma", "sku": "LUMA-SA30", "variant_ml": 30, "units": 10}
+  ],
+  "expected_reviews": {"count": 11, "stars_total": 41, "rating_display": 3.7},
+  "expected_leaky_cap_mentions": {
+    "previous": {"count": 1, "total": 20},
+    "current": {"count": 4, "total": 20}
+  }
+}

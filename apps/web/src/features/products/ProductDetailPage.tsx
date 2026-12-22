@@ -1,3 +1,5 @@
+import { DataTable } from '@/components/ui/DataTable';
+import { PageHeader, PageTitle } from '@/components/layout/PageHeader';
 import { useMemo, useState } from 'react';
 import {
   AlertTriangle,
@@ -82,7 +84,7 @@ export function ProductDetailPage() {
   return (
     <div className="space-y-5">
       {/* Header */}
-      <div className="flex flex-wrap items-start justify-between gap-3">
+      <PageHeader>
         <div>
           <Link
             to={buildScopedPath('/products', searchParams)}
@@ -92,9 +94,9 @@ export function ProductDetailPage() {
             <span>Back to Products</span>
           </Link>
           <div className="mt-1 flex flex-wrap items-center gap-2">
-            <h1 className="text-[24px] font-semibold leading-[1.25] tracking-[-0.02em] text-text-primary">
+            <PageTitle>
               {product.name}
-            </h1>
+            </PageTitle>
             <Badge tone="simulated">Simulated</Badge>
             {activeStoreFilter ? (
               <Badge tone="neutral">Store filter: {activeStoreFilter}</Badge>
@@ -132,7 +134,7 @@ export function ProductDetailPage() {
             Ask AI
           </Button>
         </div>
-      </div>
+      </PageHeader>
 
       {/* 6 required Product Detail tabs */}
       <div className="overflow-x-auto border-b border-separator">
@@ -221,7 +223,7 @@ export function ProductDetailPage() {
             subtitle="Bandingkan performa produk ini di tiap toko dan buka ulasan per toko."
           />
           <div className="overflow-x-auto">
-            <table className="w-full min-w-[680px] border-collapse text-[13px]">
+            <DataTable className="w-full min-w-[680px] border-collapse text-[13px]">
               <thead className="bg-bg-surface text-text-secondary">
                 <tr className="h-9 border-b border-separator">
                   <th className="px-4 text-start font-medium">Store</th>
@@ -266,7 +268,7 @@ export function ProductDetailPage() {
                   </tr>
                 ))}
               </tbody>
-            </table>
+            </DataTable>
           </div>
         </Card>
       ) : null}
@@ -310,7 +312,7 @@ export function ProductDetailPage() {
               </CardBody>
             ) : (
               <div className="overflow-x-auto">
-                <table className="w-full min-w-[820px] border-collapse text-[13px]">
+                <DataTable className="w-full min-w-[820px] border-collapse text-[13px]">
                   <thead className="bg-bg-surface text-text-secondary">
                     <tr className="h-9 border-b border-separator">
                       <th className="px-4 text-start font-medium">Listing &amp; Title</th>
@@ -385,7 +387,7 @@ export function ProductDetailPage() {
                       );
                     })}
                   </tbody>
-                </table>
+                </DataTable>
               </div>
             )}
           </Card>
@@ -441,7 +443,7 @@ export function ProductDetailPage() {
             subtitle="Fixture Parfum Mini (100 ulasan sendiri vs 100 ulasan pembanding terpisah). Volume penjualan kompetitor di luar cakupan MVP."
           />
           <div className="overflow-x-auto">
-            <table className="w-full min-w-[740px] border-collapse text-[13px]">
+            <DataTable className="w-full min-w-[740px] border-collapse text-[13px]">
               <thead className="bg-bg-surface text-text-secondary">
                 <tr className="h-9 border-b border-separator">
                   <th className="px-4 text-start font-medium">Aspect</th>
@@ -497,7 +499,7 @@ export function ProductDetailPage() {
                   </tr>
                 ))}
               </tbody>
-            </table>
+            </DataTable>
           </div>
         </Card>
       ) : null}

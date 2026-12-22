@@ -1,3 +1,4 @@
+import { PageHeader, PageTitle } from '@/components/layout/PageHeader';
 import { useMemo, useState } from 'react';
 import { AlertTriangle } from 'lucide-react';
 import { Badge } from '@/components/ui/Badge';
@@ -141,11 +142,11 @@ export function OpportunitiesPage() {
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-wrap items-start justify-between gap-3">
+      <PageHeader>
         <div>
-          <h1 className="text-[24px] font-semibold leading-[1.25] tracking-[-0.02em] text-text-primary">
+          <PageTitle>
             Opportunity Discovery
-          </h1>
+          </PageTitle>
           <p className="mt-1 text-[13px] text-text-secondary text-pretty">
             Diurutkan berdasarkan bukti independen lintas sumber, kecocokan SKU terkonfirmasi, lalu upaya uji terendah.
           </p>
@@ -166,7 +167,7 @@ export function OpportunitiesPage() {
             <option value="not-connected">Not connected</option>
           </select>
         </div>
-      </div>
+      </PageHeader>
 
       <OpportunityMatrixCard items={filteredItems} />
 

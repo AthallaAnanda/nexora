@@ -1,0 +1,68 @@
+name: Foundation
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    services:
+      postgres:
+        image: pgvector/pgvector:0.8.1-pg17
+        env:
+          POSTGRES_USER: nexora
+          POSTGRES_PASSWORD: nexora_local
+          POSTGRES_DB: nexora
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U nexora -d nexora"
+          --health-interval 2s
+          --health-timeout 3s
+          --health-retries 15
+    env:
+      DATABASE_URL: postgres://nexora:nexora_local@127.0.0.1:5432/nexora?sslmode=disable
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: backend/go.mod
+          cache-dependency-path: backend/go.sum
+      - name: Verify sqlc output
+        run: |
+          docker run --rm --user "$(id -u):$(id -g)" -v "$PWD:/src" -w /src sqlc/sqlc:1.30.0 generate
+          git diff --exit-code -- internal/platform/platformdb
+      - run: go test ./...
+      - run: go build ./cmd/nexora
+      - run: ./nexora migrate
+      - run: ./nexora migrate
+      - run: bash testdata/smoke.sh ./nexora
+      - name: Verify workspace isolation with PostgreSQL
+        run: NEXORA_TEST_DATABASE_URL="$DATABASE_URL" go test -count=1 ./internal/analysis ./internal/discovery ./internal/identity ./internal/tenantjobs
+
+  web:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 12.4.2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+          cache-dependency-path: apps/web/pnpm-lock.yaml
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm run api:generate
+      - run: git diff --exit-code -- src/api/schema.d.ts
+      - run: pnpm run build
+      - run: pnpm run test
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm run test:browser

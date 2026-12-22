@@ -1,0 +1,41 @@
+{
+  "realm": "nexora",
+  "enabled": true,
+  "registrationAllowed": false,
+  "clients": [
+    {
+      "clientId": "nexora-local",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": false,
+      "secret": "nexora-local-only",
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "redirectUris": [
+        "http://127.0.0.1:8080/api/auth/callback",
+        "http://127.0.0.1:5173/api/auth/callback"
+      ],
+      "attributes": {"pkce.code.challenge.method": "S256"}
+    }
+  ],
+  "users": [
+    {
+      "username": "developer",
+      "enabled": true,
+      "email": "developer@example.test",
+      "emailVerified": true,
+      "firstName": "Local",
+      "lastName": "Developer",
+      "credentials": [{"type": "password", "value": "nexora-dev-only", "temporary": false}]
+    },
+    {
+      "username": "invitee",
+      "enabled": true,
+      "email": "invitee@example.test",
+      "emailVerified": true,
+      "firstName": "Local",
+      "lastName": "Invitee",
+      "credentials": [{"type": "password", "value": "nexora-dev-only", "temporary": false}]
+    }
+  ]
+}

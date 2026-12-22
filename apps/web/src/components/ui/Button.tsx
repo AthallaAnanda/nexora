@@ -20,8 +20,8 @@ const VARIANT_CLASSES: Record<ButtonVariant, string> = {
 };
 
 const SIZE_CLASSES: Record<ButtonSize, string> = {
-  sm: 'h-8 px-2.5 text-[13px] gap-1.5',
-  md: 'h-9 px-3.5 text-[13px] gap-2',
+  sm: 'min-h-11 px-2.5 text-xs gap-1.5 md:min-h-[var(--workspace-control-height)]',
+  md: 'min-h-11 px-3 text-sm gap-2 md:min-h-8',
 };
 
 export function Button({

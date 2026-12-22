@@ -1,3 +1,5 @@
+import { DataTable } from '@/components/ui/DataTable';
+import { PageHeader, PageTitle } from '@/components/layout/PageHeader';
 import { useState } from 'react';
 import { AlertTriangle, Download, Pause, Play } from 'lucide-react';
 import { Badge } from '@/components/ui/Badge';
@@ -33,11 +35,11 @@ export function ReportsPage() {
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-wrap items-start justify-between gap-3">
+      <PageHeader>
         <div>
-          <h1 className="text-[24px] font-semibold leading-[1.25] tracking-[-0.02em] text-text-primary">
+          <PageTitle>
             Reports
-          </h1>
+          </PageTitle>
           <p className="mt-1 text-[13px] text-text-secondary">
             Tinjau dan unduh perbandingan toko dalam CSV, serta kelola jadwal pemantauan.
           </p>
@@ -49,7 +51,7 @@ export function ReportsPage() {
             <span>Download CSV</span>
           </Button>
         </div>
-      </div>
+      </PageHeader>
 
       <Card>
         <CardHeader
@@ -57,7 +59,7 @@ export function ReportsPage() {
           subtitle="Mengikuti filter aktif. Ekspor memeriksa izin Owner/Editor berizin saat diminta."
         />
         <div className="overflow-x-auto">
-          <table className="w-full min-w-[640px] border-collapse text-[13px]">
+          <DataTable className="w-full min-w-[640px] border-collapse text-[13px]">
             <thead className="bg-bg-surface text-text-secondary">
               <tr className="h-9 border-b border-separator">
                 {STORE_COMPARISON_CSV_ROWS[0].map((h, i) => (
@@ -78,7 +80,7 @@ export function ReportsPage() {
                 </tr>
               ))}
             </tbody>
-          </table>
+          </DataTable>
         </div>
       </Card>
 
@@ -88,7 +90,7 @@ export function ReportsPage() {
           subtitle="Atur produk, pemicu, jadwal, zona waktu, dan penerima."
         />
         <div className="overflow-x-auto">
-          <table className="w-full min-w-[860px] border-collapse text-[13px]">
+          <DataTable className="w-full min-w-[860px] border-collapse text-[13px]">
             <thead className="bg-bg-surface text-text-secondary">
               <tr className="h-9 border-b border-separator">
                 <th className="px-4 text-start font-medium">Report</th>
@@ -133,7 +135,7 @@ export function ReportsPage() {
                 </tr>
               ))}
             </tbody>
-          </table>
+          </DataTable>
         </div>
       </Card>
 

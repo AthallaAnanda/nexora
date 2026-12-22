@@ -1,3 +1,5 @@
+import { DataTable } from '@/components/ui/DataTable';
+import { PageHeader, PageTitle } from '@/components/layout/PageHeader';
 import { useState } from 'react';
 import { useLocation, useSearchParams } from 'react-router-dom';
 import { Lock, Pause, Play } from 'lucide-react';
@@ -64,11 +66,11 @@ export function MonitoredAssetsPage() {
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-wrap items-start justify-between gap-3">
+      <PageHeader>
         <div>
-          <h1 className="text-[24px] font-semibold leading-[1.25] tracking-[-0.02em] text-text-primary">
+          <PageTitle>
             Monitored Assets
-          </h1>
+          </PageTitle>
           <p className="mt-1 text-[13px] text-text-secondary">
             Atur Keyword, Hashtag, Social account, dan Stores beserta cakupan pemantauan.
           </p>
@@ -86,7 +88,7 @@ export function MonitoredAssetsPage() {
             size="xs"
           />
         </div>
-      </div>
+      </PageHeader>
 
       {readOnly ? (
         <div className="flex items-center gap-2 rounded-[var(--radius-card)] border border-border-default bg-bg-surface px-3.5 py-2 text-[12px] text-text-secondary">
@@ -122,7 +124,7 @@ export function MonitoredAssetsPage() {
 
       <Card>
         <div className="overflow-x-auto">
-          <table className="w-full min-w-[760px] border-collapse text-[13px]">
+          <DataTable className="w-full min-w-[760px] border-collapse text-[13px]">
             <thead className="bg-bg-surface text-text-secondary">
               <tr className="h-9 border-b border-separator">
                 <th className="px-4 text-start font-medium">Asset</th>
@@ -164,7 +166,7 @@ export function MonitoredAssetsPage() {
                 </tr>
               ))}
             </tbody>
-          </table>
+          </DataTable>
         </div>
       </Card>
     </div>

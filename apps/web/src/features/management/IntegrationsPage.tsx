@@ -1,3 +1,4 @@
+import { PageHeader, PageTitle } from '@/components/layout/PageHeader';
 import { Link, useSearchParams } from 'react-router-dom';
 import { Lock } from 'lucide-react';
 import { Badge } from '@/components/ui/Badge';
@@ -18,17 +19,17 @@ export function IntegrationsPage() {
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-wrap items-start justify-between gap-3">
+      <PageHeader>
         <div>
-          <h1 className="text-[24px] font-semibold leading-[1.25] tracking-[-0.02em] text-text-primary">
+          <PageTitle>
             Integrations
-          </h1>
+          </PageTitle>
           <p className="mt-1 text-[13px] text-text-secondary">
             Periksa ketersediaan sumber dan izin koneksi. Satu integrasi dapat menyediakan beberapa toko.
           </p>
         </div>
         <Badge tone="simulated">Simulated</Badge>
-      </div>
+      </PageHeader>
 
       <div className="flex items-center gap-2 rounded-[var(--radius-card)] border border-separator bg-bg-surface px-3.5 py-2 text-[12px] text-text-secondary">
         <Lock className="size-3.5 shrink-0 text-text-primary" strokeWidth={1.5} />

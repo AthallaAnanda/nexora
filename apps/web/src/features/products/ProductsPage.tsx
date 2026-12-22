@@ -1,3 +1,5 @@
+import { DataTable } from '@/components/ui/DataTable';
+import { PageHeader, PageTitle } from '@/components/layout/PageHeader';
 import { useMemo, useState } from 'react';
 import {
   createColumnHelper,
@@ -311,11 +313,11 @@ export function ProductsPage() {
   return (
     <div className="space-y-5">
       {/* Page Header */}
-      <div className="flex flex-wrap items-start justify-between gap-3">
+      <PageHeader>
         <div>
-          <h1 className="text-[24px] font-semibold leading-[1.25] tracking-[-0.02em] text-text-primary">
+          <PageTitle>
             Products
-          </h1>
+          </PageTitle>
           <p className="mt-1 text-[13px] text-text-secondary text-pretty">
             Satu-satunya tempat mengelola master product, mapping listing lintas toko, dan status analisis ulang.
           </p>
@@ -333,7 +335,7 @@ export function ProductsPage() {
             <span>Add product</span>
           </Button>
         </div>
-      </div>
+      </PageHeader>
 
       {/* Post-import summary banner */}
       <div className="flex flex-wrap items-center justify-between gap-2 rounded-[var(--radius-card)] border border-warning-border bg-warning-subtle px-3.5 py-2.5 text-[12px]">
@@ -486,7 +488,7 @@ export function ProductsPage() {
           </div>
 
           <div className="overflow-x-auto">
-            <table className="w-full min-w-[820px] border-collapse text-[13px]">
+            <DataTable className="w-full min-w-[820px] border-collapse text-[13px]">
               <thead className="sticky top-0 bg-bg-surface text-text-secondary">
                 {productTable.getHeaderGroups().map((headerGroup) => (
                   <tr key={headerGroup.id} className="h-9 border-b border-separator">
@@ -545,7 +547,7 @@ export function ProductsPage() {
                   </tr>
                 ))}
               </tbody>
-            </table>
+            </DataTable>
           </div>
         </Card>
       ) : (
@@ -556,7 +558,7 @@ export function ProductsPage() {
               subtitle="Pilih salah satu toko untuk melihat daftar produk di toko tersebut. Parameter toko ikut terbawa ke Product Detail."
             />
             <div className="overflow-x-auto">
-              <table className="w-full min-w-[820px] border-collapse text-[13px]">
+              <DataTable className="w-full min-w-[820px] border-collapse text-[13px]">
                 <thead className="bg-bg-surface text-text-secondary">
                   {storeTable.getHeaderGroups().map((hg) => (
                     <tr key={hg.id} className="h-9 border-b border-separator">
@@ -601,7 +603,7 @@ export function ProductsPage() {
                     );
                   })}
                 </tbody>
-              </table>
+              </DataTable>
             </div>
           </Card>
 

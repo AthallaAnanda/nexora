@@ -1,3 +1,4 @@
+import { PageHeader, PageTitle } from '@/components/layout/PageHeader';
 import { useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { AlertTriangle, CheckCircle2, Play, RotateCcw, Sparkles } from 'lucide-react';
@@ -105,11 +106,11 @@ export function AiInsightsPage() {
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-wrap items-start justify-between gap-3">
+      <PageHeader>
         <div>
-          <h1 className="text-[24px] font-semibold leading-[1.25] tracking-[-0.02em] text-text-primary">
+          <PageTitle>
             AI Insights
-          </h1>
+          </PageTitle>
           <p className="mt-1 text-[13px] text-text-secondary">
             Buka Analysis Library (3 template), hasil analisis tersimpan, dan siklus evaluasi Decisions.
           </p>
@@ -125,7 +126,7 @@ export function AiInsightsPage() {
             <span>Ask AI</span>
           </Button>
         </div>
-      </div>
+      </PageHeader>
 
       {/* Underline tabs */}
       <div className="overflow-x-auto border-b border-separator">
