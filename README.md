@@ -1,8 +1,6 @@
 <p align="center">
-  <img src="docs/assets/nexora-logo.png" alt="Nexora logo" width="420">
+  <img src="docs/assets/nexora-logo.png" alt="Nexora" width="320">
 </p>
-
-<h1 align="center">Nexora</h1>
 
 <p align="center">
   <strong>See Beyond Your Market.</strong><br>
@@ -11,9 +9,7 @@
 
 <p align="center">
   <a href="https://github.com/AthallaAnanda/nexora/actions/workflows/foundation.yml"><img src="https://github.com/AthallaAnanda/nexora/actions/workflows/foundation.yml/badge.svg?branch=main" alt="Foundation CI status on main"></a>
-  <a href="apps/web"><img src="https://img.shields.io/badge/React-19-149ECA" alt="React 19"></a>
-  <a href="backend"><img src="https://img.shields.io/badge/Go-1.25.5-007D9C" alt="Go 1.25.5"></a>
-  <a href="#run-the-prototype"><img src="https://img.shields.io/badge/Node.js-22-2E7D32" alt="Node.js 22"></a>
+  <code>React 19</code> · <code>Go 1.25.5</code> · <code>Node.js 22</code>
 </p>
 
 <p align="center">
