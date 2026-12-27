@@ -1,16 +1,35 @@
-# Nexora
-
 <p align="center">
-  <img src="docs/assets/nexora-logo.png" alt="Nexora logo" width="480">
+  <img src="docs/assets/nexora-logo.png" alt="Nexora logo" width="420">
 </p>
 
-Nexora is an AI-powered consumer and commerce intelligence workspace for Indonesian brands. It helps product, marketing, and sales teams turn marketplace reviews and social conversations into decisions they can track and evaluate.
+<h1 align="center">Nexora</h1>
 
-A brand team can spot a recurring buyer question, check whether it appears across independent sources, match it to a product variant sold in its stores, and decide whether to change a listing, test a bundle, or gather more evidence. Each test can have an owner, a success indicator, and a review date so the team can see what happened after the change.
+<p align="center">
+  <strong>See Beyond Your Market.</strong><br>
+  AI-powered consumer and commerce intelligence for Indonesian brands.
+</p>
+
+<p align="center">
+  <a href="https://github.com/AthallaAnanda/nexora/actions/workflows/foundation.yml"><img src="https://github.com/AthallaAnanda/nexora/actions/workflows/foundation.yml/badge.svg?branch=main" alt="Foundation CI status on main"></a>
+  <a href="apps/web"><img src="https://img.shields.io/badge/React-19-149ECA" alt="React 19"></a>
+  <a href="backend"><img src="https://img.shields.io/badge/Go-1.25.5-007D9C" alt="Go 1.25.5"></a>
+  <a href="#run-the-prototype"><img src="https://img.shields.io/badge/Node.js-22-2E7D32" alt="Node.js 22"></a>
+</p>
+
+<p align="center">
+  <a href="#run-the-prototype"><strong>Run the prototype</strong></a> ·
+  <a href="#product-walkthrough">Product walkthrough</a> ·
+  <a href="#workspace-administration">Workspace administration</a> ·
+  <a href="#repository-guide">Repository guide</a>
+</p>
 
 ![Nexora Overview showing priority signals, the buying intent queue, the opportunity pipeline, and signal share](docs/screenshots/overview.jpg)
 
-[Run the prototype](#run-the-prototype) · [Product walkthrough](#product-walkthrough) · [Workspace administration](#workspace-administration) · [Repository guide](#repository-guide)
+## What Nexora does
+
+Nexora helps product, marketing, and sales teams turn marketplace reviews and social conversations into decisions they can track and evaluate.
+
+A brand team can spot a recurring buyer question, check whether it appears across independent sources, match it to a product variant sold in its stores, and decide whether to change a listing, test a bundle, or gather more evidence. Each test can have an owner, a success indicator, and a review date so the team can see what happened after the change.
 
 ## Run the prototype
 
