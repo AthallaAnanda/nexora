@@ -1,0 +1,18 @@
+{
+  "name": "walbox-preview-clone",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "sirv site --dev --port 3000",
+    "build": "node scripts/build.mjs",
+    "start": "sirv dist --port 3000",
+    "verify": "node scripts/verify-preview.mjs"
+  },
+  "dependencies": {
+    "sirv-cli": "3.0.1"
+  },
+  "devDependencies": {
+    "playwright": "1.66.1"
+  }
+}
