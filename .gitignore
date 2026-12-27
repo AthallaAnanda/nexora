@@ -20,6 +20,9 @@ apps/web/playwright-report/
 .DS_Store
 Thumbs.db
 
+# Local agent notes
+/AGENT-HANDOVER.md
+
 # Go artifacts
 bin/
 *.exe

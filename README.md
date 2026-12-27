@@ -12,6 +12,9 @@
 
 <p align="center">
   <a href="https://github.com/AthallaAnanda/nexora/actions/workflows/foundation.yml"><img src="https://github.com/AthallaAnanda/nexora/actions/workflows/foundation.yml/badge.svg?branch=main" alt="Foundation CI status on main"></a>
+</p>
+
+<p align="center">
   <code>React 19</code> · <code>Go 1.25.5</code> · <code>Node.js 22</code>
 </p>
 
