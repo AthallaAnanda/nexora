@@ -1,0 +1,140 @@
+[
+  {
+    "url": "https://demo.accordee.app/_next/static/immutable/chunks/0a-55i6i2xpah.js",
+    "bytes": 21277,
+    "hit": [
+      "Revenue"
+    ],
+    "snippets": [
+      "ls\",\"Storage (GB)\"],...Array.from({length:14},(a,b)=>[`Jun ${b+1}, 2026`,String(52+7*b%19),String(120+37*b%90),String(4200+613*b%2100),(12.4+.3*b).toFixed(1)])]}:{sheets:[\"Summary\",\"By month\",\"Notes\"],rows:[[\"Month\",\"Seats\",\"Price / seat\",\"Revenue\",\"Discount\",\"Net\"],...[\"Jan\",\"Feb\",\"Mar\",\"Apr\",\"May\",\"Jun\",\"Jul\",\"Aug\",\"Sep\",\"Oct\",\"Nov\",\"Dec\"].map((a,b)=>{let c=58+b,d=30*c,e=b%4==0?Math.round(.05*d):0;return[`${a} 2026`,String(c),\"$30\",`$${d.toLocaleString()}`,e?`−$${e}`:\"—\",`$${(d-e).toLocaleString()}`]})]}}function z(a,b){return[{title:w(a),bullets:[b,\"Prepared by Locally inc.\",\"July 2026\"]},{title:\"Where we are\",bullets:[\"71 active seats across 3 teams\",\"13 workflows running daily\",\"Renewal due July 2027\"]},{title:\"What's next\",bullets:[\"Roll out to the second region\",\"Connect the data warehouse\",\"Quarterly review in October\"]},{title:\"Thank you\",bullets:[\"Questions?"
+    ]
+  },
+  {
+    "url": "https://demo.accordee.app/_next/static/immutable/chunks/2zh5mrgtdbnxv.js",
+    "bytes": 37895,
+    "hit": [
+      "Revenue"
+    ],
+    "snippets": [
+      "e\",\"inbox\",\"messages\",\"tasks\",\"meetings\",\"notes\",\"whiteboards\",\"emails\"],k=[\"leads\",\"customers\",\"contracts\",\"network\",\"documents\",\"balances\",\"invoices\",\"transactions\",\"workflows\"],l=e.default.events,m={profile:{name:b.e.name,title:\"Head of Revenue\",email:b.e.email,phone:\"+1 415 555 0134\",avatar:b.e.avatar,timezone:\"America/Los_Angeles\",workStart:\"09:00\",workEnd:\"17:30\",workDays:[1,2,3,4,5]},density:\"comfortable\",layout:\"modern\",font:d,dateFormat:\"mdy-short\",reduceMotion:!1,notifications:{inbox:{preset:\"default\",custom:l},email:{preset:\"focused\",custom:l},browser:{preset:\"default\",custom:l},slack:{preset:\"custom\",custom:[\"money\",\"contracts\"]}},browserWhenActive:!1,dailySummary:!0,summaryTime:\"08:00\",quietHours:!1,quietFrom:\"19:00\",quietTo:\"08:00\",sidebar:{groups:h,hidden:[],labels:{},folded:[],showCounts:!0,showShortcuts:!0},mailbox:{provider:\"gmail\",address:b.e.email,"
+    ]
+  },
+  {
+    "url": "https://demo.accordee.app/_next/static/immutable/chunks/0lcgkc0w9i8eu.js",
+    "bytes": 33023,
+    "hit": [
+      "Revenue"
+    ],
+    "snippets": [
+      "enabled:!0,model:\"fast\",tone:\"friendly\",instructions:\"Flag at-risk accounts with a reason.\",access:[\"customers\",\"contracts\",\"messages\"]}},memoryDays:90,emailEnabled:!0,emailAccounts:[],emailRepliesAs:\"thread\",signature:\"Jane Moore\\nHead of Revenue, Locally inc.\\njane@locally.inc\",trackOpens:!1,apiKeys:[{id:\"k1\",name:\"Data warehouse sync\",prefix:\"acc_live_4f2a\",scope:\"read\",created:\"2026-08-14\",lastUsed:\"2026-10-27\"},{id:\"k2\",name:\"Website signup form\",prefix:\"acc_live_9c1e\",scope:\"write\",created:\"2026-05-02\",lastUsed:\"2026-10-25\"}],webhooks:[{id:\"w1\",url:\"https://hooks.locally.inc/accordion\",events:[\"contract.signed\",\"payment.received\"],active:!0}],imports:[{id:\"i1\",at:\"2026-09-02T10:20:00Z\",file:\"hubspot-export.csv\",rows:48,kind:\"Customers\"}],quotes:l,helpdesk:m},o=a=>{let c=new Date(a),d=Date.parse(`${b.Y}T00:00:00Z`);return c.getTime()>=d?`Today, ${c.toLocaleTimeSt"
+    ]
+  },
+  {
+    "url": "https://demo.accordee.app/_next/static/immutable/chunks/1bvsuxps9t6zz.js",
+    "bytes": 30726,
+    "hit": [
+      "Dashboard"
+    ],
+    "snippets": [
+      "=a.i(71815),f=a.i(94647),g=a.i(86690),h=a.i(76603),i=a.i(37142),j=a.i(91157),k=a.i(55139),l=a.i(36051),m=a.i(70808),n=a.i(86701),o=a.i(99002),p=a.i(61695),q=a.i(59829),r=a.i(33700),s=a.i(27108),t=a.i(28699),u=a.i(47238);let v={home:{label:\"Dashboard\",icon:f.f},inbox:{label:\"Inbox\",icon:g.f},messages:{label:\"Messages\",icon:j.f},leads:{label:\"Leads\",icon:q.f},customers:{label:\"Customers\",icon:r.f},quotes:{label:\"Quotes\",icon:d.f},contracts:{label:\"Contracts\",icon:p.f},network:{label:\"Network\",icon:t.f},helpdesk:{label:\"Helpdesk\",icon:h.f},documents:{label:\"Documents\",icon:e.f},meetings:{label:\"Meetings\",icon:s.f},notes:{label:\"Notes\",icon:o.f},emails:{label:\"Emails\",icon:i.f},balances:{label:\"Balances\",icon:b.f},invoices:{label:\"Invoices\",icon:l.f},transactions:{label:\"Transactions\",icon:c.f},workflows:{label:\"Workflows\",icon:m.f},tasks:{label:\"Tasks\",icon:n.f},whiteboa"
+    ]
+  },
+  {
+    "url": "https://demo.accordee.app/_next/static/immutable/chunks/363hp82g93jts.js",
+    "bytes": 47031,
+    "hit": [
+      "Revenue"
+    ],
+    "snippets": [
+      "tion:\"See who finished their onboarding track.\",icon:d.f},{title:\"Check-in nudges\",description:\"A task when a team falls behind.\",icon:b.f}]}),E({id:\"gads\",name:\"Google Ads\",url:\"ads.google.com\",category:\"others\",tags:[\"Ads\",\"Attribution\",\"Revenue\"],blurb:\"See which campaigns brought in revenue\",summary:\"Connect Google Ads to see which campaigns turned into customers and contracts.\",how:\"Customers carry their first campaign, and closed revenue is sent back to Google Ads as conversions.\",features:[{title:\"Campaign attribution\",description:\"Revenue by campaign on Home and in exports.\",icon:x.f},{title:\"Offline conversions\",description:\"Signed contracts reported back to Ads.\",icon:q.f}]}),E({id:\"github\",name:\"GitHub\",url:\"github.com\",category:\"development\",tags:[\"Code\",\"Issues\",\"Releases\"],blurb:\"Link customer requests to GitHub issues\",summary:\"Connect GitHub issues and"
+    ]
+  },
+  {
+    "url": "https://demo.accordee.app/_next/static/immutable/chunks/0tdx0a9xj73e0.js",
+    "bytes": 61006,
+    "hit": [
+      "Dashboard"
+    ],
+    "snippets": [
+      "?(0,b.jsx)($.f,{className:\"size-4 shrink-0 text-textMuted\"}):(0,b.jsx)(T.f,{className:\"size-4 shrink-0 text-textMuted\"}),(0,b.jsx)(\"span\",{className:\"text-label leading-5 font-medium whitespace-nowrap text-textPrimary\",children:\"home\"===a?\"Dashboard\":\"Inbox\"})]}),(\"messages\"===a||\"tasks\"===a)&&(0,b.jsxs)(b.Fragment,{children:[\"messages\"===a?(0,b.jsx)(Z.f,{className:\"size-4 shrink-0 text-textMuted\"}):(0,b.jsx)(ah.f,{className:\"size-4 shrink-0 text-textMuted\"}),(0,b.jsx)(\"span\",{className:\"text-label leading-5 font-medium whitespace-nowrap text-textPrimary\",children:\"messages\"===a?\"Messages\":\"Tasks\"})]}),(\"balances\"===a||\"transactions\"===a)&&(0,b.jsxs)(b.Fragment,{children:[\"balances\"===a?(0,b.jsx)(E.f,{className:\"size-4 shrink-0 text-textMuted\"}):(0,b.jsx)(F.f,{className:\"size-4 shrink-0 text-textMuted\"}),(0,b.jsx)(\"span\",{className:\"text-label leading-5 font-medium wh"
+    ]
+  },
+  {
+    "url": "https://demo.accordee.app/_next/static/immutable/chunks/1n_bt68630h-o.js",
+    "bytes": 40938,
+    "hit": [
+      "Dashboard"
+    ],
+    "snippets": [
+      "z:\"archive\",tar:\"archive\",mp3:\"audio\",m4a:\"audio\",wav:\"audio\",pdf:\"document\",doc:\"document\",docx:\"document\",xls:\"document\",xlsx:\"document\",csv:\"document\",ppt:\"document\",pptx:\"document\",key:\"document\",txt:\"document\",md:\"document\"},r=[{name:\"Dashboard-screenshot.png\",kind:\"image\",size:184e4,preview:\"mesh-g3\"},{name:\"Onboarding-walkthrough.mp4\",kind:\"video\",size:486e5,preview:\"mesh-g1\",duration:\"4:12\"},{name:\"Brand-assets.zip\",kind:\"archive\",size:234e5},{name:\"Whiteboard-session.jpg\",kind:\"image\",size:292e4,preview:\"avatar-12\"},{name:\"Homepage-redesign.fig\",kind:\"other\",size:81e5},{name:\"Team-offsite.jpg\",kind:\"image\",size:345e4,preview:\"avatar-21\"},{name:\"Bug-repro-recording.mov\",kind:\"video\",size:127e5,preview:\"mesh-g5\",duration:\"0:48\"},{name:\"Voicemail-follow-up.m4a\",kind:\"audio\",size:125e4,duration:\"1:20\"},{name:\"Logo-pack.zip\",kind:\"archive\",size:68e5},{name:\"Produc"
+    ]
+  },
+  {
+    "url": "https://demo.accordee.app/_next/static/immutable/chunks/3i8q_mpx82s1f.js",
+    "bytes": 108784,
+    "hit": [
+      "Revenue"
+    ],
+    "snippets": [
+      "jsx)(\"span\",{className:\"text-caption leading-none text-brandFg\",children:a?\"Added ✓\":\"Add to CRM\"})})]})]})}let P=[{letter:\"A\",bg:\"bg-indigo-500\",domain:\"acmecorp.com\",title:\"Acme Corp announces Q3 results and new ERP partnership\",snippet:\"Revenue grew 18% year over year, driven by enterprise expansion and a new integration programme.\"},{letter:\"C\",bg:\"bg-rose-500\",domain:\"crmtrends.io\",title:\"Mid-market CRM buyers shift towards AI agents in 2026\",snippet:\"Survey of 400 operations leaders shows automation and reporting as the top evaluation criteria.\"},{letter:\"S\",bg:\"bg-amber-500\",domain:\"saasdaily.news\",title:\"Acme Corp hires new VP of Operations from logistics sector\",snippet:\"The appointment follows a reorganisation of the company’s operations and procurement teams.\"}];function Q(){return(0,b.jsxs)(\"div\",{className:I,children:[(0,b.jsx)(L,{title:\"Web results\",sub:"
+    ]
+  },
+  {
+    "url": "https://demo.accordee.app/_next/static/immutable/chunks/279x1q24w6acx.js",
+    "bytes": 56746,
+    "hit": [
+      "Dashboard"
+    ],
+    "snippets": [
+      "tically\",section:\"Workflows\"},{title:\"Build your first workflow\",section:\"Workflows\"},{title:\"Connect Stripe to track payments\",section:\"Apps\"},{title:\"Create your own AI agent\",section:\"Agents\"},{title:\"Customise your dashboards\",section:\"Dashboard\"},{title:\"Rename tags and contract stages\",section:\"Settings\"},{title:\"Export your data\",section:\"Settings\"},{title:\"Keyboard shortcuts\",section:\"Getting started\"},{title:\"Change plan or billing details\",section:\"Billing\"}],ag=\"px-1 text-caption text-textMuted\";function ah({firstName:a,q:c,setQ:d,onMessage:e,onBug:f,onMarketing:g}){let i=c.trim().toLowerCase(),j=i?af.filter(a=>`${a.title} ${a.section}`.toLowerCase().includes(i)):[];return(0,b.jsxs)(\"div\",{className:\"flex flex-col gap-7 px-4 pt-6 pb-6\",children:[(0,b.jsxs)(\"h2\",{className:\"px-1 font-serif text-display-sm leading-[1.15] font-normal text-textPrimary\",children"
+    ]
+  },
+  {
+    "url": "https://demo.accordee.app/_next/static/immutable/chunks/1dbxvpy63p1qu.js",
+    "bytes": 55461,
+    "hit": [
+      "Dashboard"
+    ],
+    "snippets": [
+      "Deleted:bz,library:bA}=(0,Y.useDocuments)(),bB=a=>aQ(a)?.name??\"\",bC=(0,d.useMemo)(()=>{let d=[];return[[\"/\",\"Agents · Ask Rune\",null,\"chat ai\"],[\"/products\",\"Products\",U.f,\"price book catalog plans add-ons services sku pricing\"],[\"/home\",\"Dashboard\",z.f,\"home overview\"],[\"/inbox\",\"Inbox\",i.f,\"notifications updates\"],[\"/messages\",\"Messages\",y.f,\"email threads\"],[\"/emails\",\"Emails\",x.f,\"mail gmail outlook mailbox inbox compose\"],[\"/meetings\",\"Meetings\",Q.f,\"calls calendar schedule zoom meet teams\"],[\"/tasks\",\"Tasks\",G.f,\"todo follow up\"],[\"/notes\",\"Notes\",H.f,\"customer notes meeting notes write\"],[\"/whiteboards\",\"Whiteboards\",D.f,\"boards canvas sticky notes brainstorm plan\"],[\"/leads\",\"Leads\",L.f,\"pipeline deals prospects sales forecast kanban\"],[\"/quotes\",\"Quotes\",n.f,\"quote proposal offer pricing sign accept\"],[\"/helpdesk\",\"Helpdesk\",u.f,\"support tickets help desk sl"
+    ]
+  },
+  {
+    "url": "https://demo.accordee.app/_next/static/immutable/chunks/2c87bqyundn61.js",
+    "bytes": 90025,
+    "hit": [
+      "Dashboard",
+      "Revenue"
+    ],
+    "snippets": [
+      "integration|sync/],[\"Performance\",/slow|loading|seconds to load|timeout/],[\"Invoice\",/invoice|billing address/],[\"Payment\",/payment|card|declined|pay in|split/],[\"Paperwork\",/w-9|vendor form|form filled/],[\"Seats\",/seat|teammate|invite/],[\"Dashboard\",/dashboard|card/]],f=/everyone|whole team|all of us|outage|down|10\\+ seconds|can't work|urgent|asap/,g=/can't|cannot|doesn't work|fails|failed|declined|not arriving|stopped|error|locked/,h=/how do|how can|is there a way|question|please update|could you|form/,i=(a,b)=>c.D.indexOf(b.priority)<c.D.indexOf(a.priority)?b.priority:a.priority,j=a=>a.split(\" \")[0];function k(a,d,e,f){let g=d.filter(b=>b.id!==a.id&&(\"solved\"===b.status||\"closed\"===b.status)&&b.subject===a.subject&&b.messages.some(a=>\"reply\"===a.kind)).sort((a,b)=>a.updatedAt<b.updatedAt?1:-1)[0],h=g?.messages.find(a=>\"reply\"===a.kind)?.body,i=a.invoiceId?b.j.find(",
+      "Spot accounts that need attention\",color:\"#EF4444\",icon:L.f},{name:\"Meeting prep\",prompt:\"Prep me for my next call: agenda, open items and talking points.\",description:\"Agenda and talking points for a call\",color:\"#22C55E\",icon:D.f},{name:\"Revenue forecast\",prompt:\"Forecast ARR for the next two quarters from current contracts and renewals.\",description:\"Project ARR for the next quarters\",color:\"#EC4899\",icon:K.f},{name:\"Enrich company data\",prompt:\"Fill in company size, funding and founders for customers that are missing them.\",description:\"Fill in size, funding and founders\",color:\"#06B6D4\",icon:J.f}],O=[\"claude-opus\",\"claude-sonnet\",\"gpt-6\"];a.s([\"Q\",0,M,\"U\",0,N,\"a\",0,[{id:\"claude-opus\",name:\"Claude Opus\",note:\"Deep reasoning\",gradient:\"mesh-g1\"},{id:\"claude-sonnet\",name:\"Claude Sonnet\",note:\"Fast and balanced\",gradient:\"mesh-g2\"},{id:\"gpt-6\",name:\"GPT-6\",note:\"Gene"
+    ]
+  },
+  {
+    "url": "https://demo.accordee.app/_next/static/immutable/chunks/0-t_84bn0ic8f.js",
+    "bytes": 18141,
+    "hit": [
+      "Dashboard"
+    ],
+    "snippets": [
+      ".useState)(a);return(0,b.jsx)(\"input\",{autoFocus:!0,value:e,onChange:a=>f(a.target.value),onFocus:a=>a.currentTarget.select(),onBlur:()=>d(e),onKeyDown:a=>{\"Enter\"===a.key&&d(e),\"Escape\"===a.key&&(a.preventDefault(),d(null))},\"aria-label\":\"Dashboard name\",className:\"h-control w-[180px] shrink-0 rounded-md border border-textMuted bg-appBg px-2 text-label text-textPrimary outline-none\"})}a.s([\"HomeView\",0,function(){let a=function(){let[a,b]=(0,c.useState)(q.R),[d,e]=(0,c.useState)(q.R[0].id),[f,g]=(0,c.useState)(!1);(0,c.useEffect)(()=>{let a=(0,r.I)(s,null);if(a?.dashboards?.length){let c=q.R.filter(b=>t.includes(b.id)&&!a.added?.includes(b.id)&&!a.dashboards.some(a=>a.id===b.id));b([...a.dashboards.map(a=>{let b,c;return\"overview\"===a.id&&(b=a.cards,c=q.$,b.length===c.length&&b.every((a,b)=>a.id===c[b].id&&a.type===c[b].type&&a.w===c[b].w&&a.h===c[b].h))?{...a,cards:"
+    ]
+  },
+  {
+    "url": "https://demo.accordee.app/_next/static/immutable/chunks/1qj3bjrks917f.js",
+    "bytes": 62667,
+    "hit": [
+      "Annual recurring revenue",
+      "Collected this month",
+      "Pipeline funnel",
+      "Contracts by status",
+      "Revenue"
+    ],
+    "snippets": [
+      "est:h}=(0,c.useQuotes)(),{balances:j,overdue:k,transactions:l}=(0,f.useInvoices)(),m=Y(l),{contracts:n}=(0,N.useContracts)(),{tasks:o}=(0,M.useComms)(),{admin:p}=(0,K.useAdmin)(),r=n.filter(Z);switch(a){case\"arr\":return(0,b.jsx)(aa,{title:\"Annual recurring revenue\",value:(0,W.w)(r.reduce((a,b)=>a+b.valueUsd,0)),hint:`${r.length} live contracts`,href:\"/contracts\",trend:(0,q.C)(n),trendFormat:W.w});case\"collected\":{let[a,c]=m.slice(-2);return(0,b.jsx)(aa,{title:\"Collected this month\",value:(0,W.w)(c.value),hint:`${(0,W.w)(a.value)} in ${a.label}`,href:\"/transactions\",trend:(0,q.g)(12),trendFormat:W.w})}case\"owed\":{let a=j.reduce((a,b)=>a+b.overdue,0);return(0,b.jsx)(aa,{title:\"Owed to you\",value:(0,W.w)(j.reduce((a,b)=>a+b.outstanding,0)),hint:(0,b.jsxs)(\"span\",{children:[(0,b.jsx)(\"span\",{className:\"text-red-600 dark:text-red-400\",children:(0,W.w)(a)}),\" overdue\"]}),hr",
+      "sx)(aa,{title:\"Annual recurring revenue\",value:(0,W.w)(r.reduce((a,b)=>a+b.valueUsd,0)),hint:`${r.length} live contracts`,href:\"/contracts\",trend:(0,q.C)(n),trendFormat:W.w});case\"collected\":{let[a,c]=m.slice(-2);return(0,b.jsx)(aa,{title:\"Collected this month\",value:(0,W.w)(c.value),hint:`${(0,W.w)(a.value)} in ${a.label}`,href:\"/transactions\",trend:(0,q.g)(12),trendFormat:W.w})}case\"owed\":{let a=j.reduce((a,b)=>a+b.overdue,0);return(0,b.jsx)(aa,{title:\"Owed to you\",value:(0,W.w)(j.reduce((a,b)=>a+b.outstanding,0)),hint:(0,b.jsxs)(\"span\",{children:[(0,b.jsx)(\"span\",{className:\"text-red-600 dark:text-red-400\",children:(0,W.w)(a)}),\" overdue\"]}),href:\"/balances\"})}case\"renewing\":{let a=p.workspace.renewalWindow,c=r.filter(b=>b.endDate&&(0,W.m)(b.endDate)>0&&(0,W.m)(b.endDate)<=a);return(0,b.jsx)(aa,{title:`Renewing in ${a} days`,value:(0,W.w)(c.reduce((a,b)=>a+b.valueU",
+      "children:d>0&&(0,b.jsx)(p.f,{title:`Money collected per month by plan, last ${e} months`,labels:(0,r.X)(e).map(r.n),series:(0,q.y)(a,e),height:Math.max(100,d-34)})})})}function ap(){let{leads:a}=(0,g.useLeads)();return(0,b.jsx)(u.v,{title:\"Pipeline funnel\",href:\"/leads\",hrefLabel:\"Leads\",children:(0,b.jsx)(\"div\",{className:\"flex min-h-0 flex-1 flex-col justify-center px-2 py-3\",children:(0,b.jsx)(l.f,{title:\"Leads that reached each stage\",unit:\"leads\",steps:(0,i.p)(a).map(a=>({id:a.stage,label:i.e[a.stage].label,value:a.count}))})})})}function aq(){let{leads:a}=(0,g.useLeads)(),c=a.filter(a=>\"won\"!==a.stage&&\"lost\"!==a.stage),d=i.i.map(a=>({id:a.id,label:i.g[a.id],value:c.filter(b=>b.source===a.id).reduce((a,b)=>a+b.valueUsd,0)})).sort((a,b)=>b.value-a.value),e=d.slice(0,3).map((a,b)=>({...a,color:j.j[b]})),f=d.slice(3).reduce((a,b)=>a+b.value,0);return(0,b.jsx)(u.v,{"
+    ]
+  }
+]

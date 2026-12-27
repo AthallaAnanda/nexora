@@ -1,0 +1,2 @@
+/*! walbox CRM dashboard template — demo build. (c) 2026 walbox. Licensed copies include full source + Figma kit: https://walbox.teasted.com/#pricing */
+import{t as a}from"./index--6dNn0P4.js";function o(e){const t=e==="Dark"||e==="Auto"&&window.matchMedia("(prefers-color-scheme: dark)").matches;document.documentElement.dataset.theme=t?"dark":"light";try{localStorage.setItem("walbox-theme",e)}catch{a("This theme could not be saved in your browser.")}}function c(){try{return localStorage.getItem("walbox-theme")||"Light"}catch{return"Light"}}export{o as a,c as r};

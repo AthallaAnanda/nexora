@@ -1,4 +1,5 @@
 import { StreamActivity } from './StreamActivity';
+import { isInStreamPeriod } from './streamDates';
 import { DataTable } from '@/components/ui/DataTable';
 import { PageHeader, PageTitle } from '@/components/layout/PageHeader';
 import { useMemo, useState } from 'react';
@@ -33,7 +34,7 @@ function metric(value: number | null) {
 }
 
 export function SocialStreamPage() {
-  const { openEvidence, runId } = useShellOverlays();
+  const { openEvidence, runId, scope: { period } } = useShellOverlays();
   const [kind, setKind] = useState<'all' | 'reply'>('all');
   const [platform, setPlatform] = useState<'all' | SocialPlatform>('all');
   const [sentiment, setSentiment] = useState<'all' | StreamSentiment>('all');
@@ -45,9 +46,9 @@ export function SocialStreamPage() {
         if (kind === 'reply' && r.kind !== 'reply') return false;
         if (platform !== 'all' && r.platform !== platform) return false;
         if (sentiment !== 'all' && r.sentiment !== sentiment) return false;
-        return true;
+        return isInStreamPeriod(r.postedAt, period);
       }),
-    [kind, platform, sentiment],
+    [kind, platform, sentiment, period],
   );
 
   const columns = useMemo(

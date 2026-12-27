@@ -1,7 +1,6 @@
 import { expect, test } from '@playwright/test';
 
 test('previews effective dates and manages quota, cancellation, and retries in the library', async ({ page }) => {
-  test.skip(process.env.VITE_NEXORA_AUTH !== 'true', 'Requires the authenticated application route');
   const workspace = { id: '00000000-0000-4000-8000-000000000001', name: 'Analysis jobs', timezone: 'Asia/Jakarta', dataset_mode: 'simulated', role: 'editor' };
   const dates = { from_date: '2026-01-08', through_date: '2026-01-14', timezone: workspace.timezone };
   const runs: { id: string; status: 'queued' | 'failed' | 'cancelled' | 'completed'; execution: number; failure_code: string | null }[] = [];

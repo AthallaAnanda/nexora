@@ -1,7 +1,6 @@
 import { expect, test } from '@playwright/test';
 
 test('reopens a filtered snapshot view and downloads its queued CSV', async ({ page }) => {
-  test.skip(process.env.VITE_NEXORA_AUTH !== 'true', 'Requires the authenticated application route');
   const workspace = { id: '00000000-0000-4000-8000-000000000001', name: 'Report test', timezone: 'Asia/Jakarta', dataset_mode: 'simulated', role: 'owner' };
   const run = { id: '00000000-0000-4000-8000-000000000002', scope: 'business', status: 'completed', timezone: workspace.timezone,
     dataset_mode: workspace.dataset_mode, from_date: '2026-01-06', through_date: '2026-01-12', model_version: 'fixture' };
@@ -84,7 +83,6 @@ test('reopens a filtered snapshot view and downloads its queued CSV', async ({ p
 });
 
 test('opens review and quota reminders and persists their read status', async ({ page }) => {
-  test.skip(process.env.VITE_NEXORA_AUTH !== 'true', 'Requires the authenticated application route');
   const workspace = { id: '00000000-0000-4000-8000-000000000021', name: 'Reminders test', timezone: 'Asia/Jakarta', dataset_mode: 'simulated', role: 'owner' };
   const decisionId = '00000000-0000-4000-8000-000000000022';
   const reviewId = '00000000-0000-4000-8000-000000000023';

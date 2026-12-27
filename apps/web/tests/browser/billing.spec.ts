@@ -1,7 +1,6 @@
 import { expect, test } from '@playwright/test';
 
 test('shows proposed plans and previews an approved quote against live workspace limits', async ({ page }) => {
-  test.skip(process.env.VITE_NEXORA_AUTH !== 'true', 'Requires the authenticated application route');
   const workspace = { id: '00000000-0000-4000-8000-000000000041', name: 'Pilot billing', timezone: 'Asia/Jakarta', dataset_mode: 'simulated', role: 'owner' };
   const pilotId = '00000000-0000-4000-8000-000000000042';
   const offerId = '00000000-0000-4000-8000-000000000043';
@@ -48,7 +47,6 @@ test('shows proposed plans and previews an approved quote against live workspace
 });
 
 test('opens a sandbox invoice and reads its status after checkout', async ({ page }) => {
-  test.skip(process.env.VITE_NEXORA_AUTH !== 'true', 'Requires the authenticated application route');
   const workspace = { id: '00000000-0000-4000-8000-000000000044', name: 'Checkout sandbox',
     timezone: 'Asia/Jakarta', dataset_mode: 'simulated', role: 'owner' };
   const startsAt = '2027-01-01T00:00:00Z';

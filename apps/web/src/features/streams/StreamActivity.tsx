@@ -1,12 +1,13 @@
 import { useMemo } from 'react';
 import { ChartPlot } from '@/components/ui/ChartPlot';
 import { CHART_AXIS_LABEL, CHART_GRID_LINE, CHART_TOOLTIP, NEXORA_CHART_COLORS } from '@/lib/echarts-theme';
+import { streamDay } from './streamDates';
 
 export function StreamActivity({ rows }: { rows: readonly { postedAt: string }[] }) {
   const { option, total } = useMemo(() => {
     const counts = new Map<number, number>();
     for (const { postedAt } of rows) {
-      const day = Date.parse(postedAt.split(' · ')[0] + ' UTC');
+      const day = streamDay(postedAt);
       if (Number.isFinite(day)) counts.set(day, (counts.get(day) ?? 0) + 1);
     }
     const keys = [...counts.keys()].sort((first, second) => first - second);

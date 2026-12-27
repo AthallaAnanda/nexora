@@ -1,7 +1,8 @@
-import { ArrowUpRight, ChevronRight, PanelLeft, Settings, X } from 'lucide-react';
+import { ArrowUpRight, ChevronDown, PanelLeft, Search, X } from 'lucide-react';
+import { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { WorkspaceRail } from '@/components/layout/WorkspaceChrome';
-import { ALL_NAV_ITEMS } from '@/lib/navigation';
+import { NAV_GROUPS } from '@/lib/navigation';
 import { buildScopedPath } from '@/lib/scope';
 
 export interface GroupedSidebarProps {
@@ -13,6 +14,8 @@ export interface GroupedSidebarProps {
   onMobileClose?: () => void;
 }
 
+const chromeControl = 'inline-flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-[var(--radius-control)] text-text-secondary hover:bg-bg-sunken hover:text-text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border-focus md:size-7';
+
 export function GroupedSidebar({
   collapsed,
   onToggleCollapse,
@@ -21,146 +24,134 @@ export function GroupedSidebar({
   workspaceLabel,
   onMobileClose,
 }: GroupedSidebarProps) {
-  const location = useLocation();
+  const { pathname } = useLocation();
+  const [search, setSearch] = useState('');
+  const [hiddenGroups, setHiddenGroups] = useState<string[]>([]);
+  const query = collapsed ? '' : search.trim().toLowerCase();
+  const groups = NAV_GROUPS.map((group) => ({
+    ...group,
+    items: group.items.filter(({ label }) => label.toLowerCase().includes(query)),
+  })).filter(({ items }) => items.length > 0);
+  const currentPath = pathname.toLowerCase();
+  const NavigationIcon = onMobileClose ? X : PanelLeft;
+
+  function navigate() {
+    setSearch('');
+    onMobileClose?.();
+  }
 
   return (
     <WorkspaceRail
-      aria-label="Workspace navigation"
       className={[
-        'flex h-full shrink-0 flex-col bg-bg-workspace transition-[width] duration-150',
-        collapsed ? 'w-14' : 'w-[var(--workspace-rail-width)]',
+        'h-full overflow-hidden px-1 py-2 motion-safe:transition-[width] motion-safe:duration-300 motion-safe:ease-[cubic-bezier(.16,1,.3,1)]',
+        onMobileClose ? 'w-full border-e-0' : collapsed ? 'w-16' : 'w-[var(--workspace-rail-width)]',
       ].join(' ')}
     >
-      {/* Top workspace header */}
-      <div className={`flex shrink-0 items-center px-3 ${collapsed ? 'flex-col gap-2 py-3' : 'min-h-[var(--workspace-bar-height)] justify-between'}`}>
+      <div className={`flex shrink-0 items-center gap-1 px-2 ${collapsed ? 'flex-col py-1' : 'min-h-[var(--workspace-bar-height)] justify-between'}`}>
         <Link
-          to={buildScopedPath('/overview', searchParams)}
-          aria-label="NEXORA overview"
-          onClick={onMobileClose}
-          className="flex min-w-0 items-center gap-2.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border-focus rounded-[var(--radius-control)]"
+          to={buildScopedPath(collapsed ? '/overview' : '/settings', searchParams)}
+          aria-label={collapsed ? 'NEXORA overview' : `${workspaceLabel} settings`}
+          title={brandLabel}
+          onClick={navigate}
+          className="flex min-h-8 min-w-0 items-center gap-2 rounded-[var(--radius-control)] px-1.5 text-[13px] font-medium hover:bg-bg-sunken focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border-focus"
         >
-          <span className="truncate text-sm font-medium text-text-primary">{collapsed ? 'N' : 'NEXORA'}</span>
+          <span aria-hidden="true" className="size-4 shrink-0 rounded bg-accent-solid text-center text-[10px]/4 font-semibold text-text-on-accent">N</span>
+          {!collapsed && <span className="truncate">{workspaceLabel}</span>}
         </Link>
 
-        {onMobileClose ? (
-          <button
-            type="button"
-            onClick={onMobileClose}
-            aria-label="Close navigation menu"
-            className="inline-flex size-11 items-center justify-center rounded-[var(--radius-control)] text-text-secondary hover:bg-bg-sunken hover:text-text-primary cursor-pointer"
-          >
-            <X className="size-4" strokeWidth={1.5} />
-          </button>
-        ) : (
-          <button
-            type="button"
-            onClick={onToggleCollapse}
-            aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
-            className="hidden md:inline-flex size-11 items-center justify-center rounded-[var(--radius-control)] text-text-secondary hover:bg-bg-sunken hover:text-text-primary cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border-focus"
-          >
-            <PanelLeft aria-hidden="true" className="size-4" strokeWidth={1.5} />
-          </button>
-        )}
+        <button
+          type="button"
+          onClick={onMobileClose ?? onToggleCollapse}
+          aria-label={onMobileClose ? 'Close navigation menu' : collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+          aria-expanded={onMobileClose ? undefined : !collapsed}
+          className={chromeControl}
+        >
+          <NavigationIcon aria-hidden="true" size={15} strokeWidth={1.5} />
+        </button>
       </div>
 
       {!collapsed && (
-        <div className="mx-2.5 shrink-0 pb-1">
-          <p className="px-2 pt-1 text-xs text-text-muted">Workspace</p>
-          <Link to={buildScopedPath('/settings', searchParams)} onClick={onMobileClose}
-            className="flex h-8 items-center justify-between gap-2 rounded-[var(--radius-control)] px-2 text-sm font-medium hover:bg-bg-sunken"
-            title={brandLabel}>
-            <span className="truncate">{workspaceLabel}</span>
-            <ChevronRight aria-hidden="true" className="size-3.5 shrink-0 text-text-muted" strokeWidth={1.5} />
-          </Link>
-        </div>
+        <label className="mx-2 mt-1.5 flex min-h-10 shrink-0 items-center gap-2 rounded-[var(--radius-control)] border border-separator bg-bg-page px-2 text-text-muted focus-within:outline-2 focus-within:outline-border-focus md:min-h-7">
+          <Search aria-hidden="true" size={15} className="shrink-0" />
+          <input
+            type="search"
+            aria-label="Search workspace navigation"
+            placeholder="Search"
+            value={search}
+            onChange={(event) => setSearch(event.target.value)}
+            className="w-full min-w-0 bg-transparent text-sm text-text-primary outline-none placeholder:text-text-muted"
+          />
+        </label>
       )}
 
-      {/* Workspace pages */}
-      <nav className="flex-1 overflow-y-auto overscroll-contain px-2 py-1.5">
-        <ul className="space-y-0.5">
-          {ALL_NAV_ITEMS.map((item) => {
-                const Icon = item.icon;
-                const isActive =
-                  location.pathname === item.path ||
-                  (item.path === '/products' && location.pathname.startsWith('/products/')) ||
-                  (item.path === '/monitoring' && location.pathname.startsWith('/monitoring/'));
+      <nav aria-label="Workspace navigation" className="min-h-0 flex-1 space-y-4 overflow-y-auto overscroll-contain px-2 pb-2 pt-4">
+        {query && groups.length === 0 && <p role="status" className="px-2 text-xs text-text-muted">No matching pages</p>}
+        {groups.map((group) => {
+          const expanded = collapsed || !!query || !hiddenGroups.includes(group.id);
+          return (
+          <section key={group.id} aria-label={group.label} className={collapsed ? 'border-t border-separator pt-2 first:border-t-0 first:pt-0' : undefined}>
+            {!collapsed && group.id !== 'summary' && (
+              <button
+                type="button"
+                aria-expanded={expanded}
+                disabled={!!query}
+                onClick={() => setHiddenGroups((hidden) => expanded ? [...hidden, group.id] : hidden.filter((id) => id !== group.id))}
+                className="mb-2 flex min-h-8 w-full items-center gap-1 rounded-[var(--radius-control)] px-1.5 text-left text-xs text-text-muted hover:text-text-primary focus-visible:outline-2 focus-visible:outline-border-focus md:min-h-4"
+              >
+                {group.label}
+                <ChevronDown aria-hidden="true" size={12} className={expanded ? undefined : '-rotate-90'} />
+              </button>
+            )}
+            {expanded && <ul className="space-y-0.5">
+              {group.items.map(({ id, label, path, icon: Icon, badgeCount }) => {
+                const isActive = currentPath === path || currentPath.startsWith(path + '/');
 
                 return (
-                  <li key={item.id}>
+                  <li key={id}>
                     <Link
-                      aria-label={collapsed ? item.label : undefined}
-                      to={buildScopedPath(item.path, searchParams)}
-                      onClick={onMobileClose}
-                      title={collapsed ? item.label : undefined}
+                      to={buildScopedPath(path, searchParams)}
+                      onClick={navigate}
+                      aria-label={collapsed ? label : undefined}
+                      title={collapsed ? label : undefined}
                       aria-current={isActive ? 'page' : undefined}
                       className={[
-                        'group flex min-h-11 items-center gap-1.5 rounded-[var(--radius-control)] px-2 py-1 text-sm leading-tight md:min-h-8 transition-colors',
-                        'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border-focus',
-                        collapsed ? 'justify-center' : 'justify-between',
-                        isActive
-                          ? 'bg-bg-nav-active text-text-primary font-medium'
-                          : 'text-text-secondary font-medium hover:bg-bg-navigation hover:text-text-primary',
+                        'flex min-h-11 items-center gap-2.5 rounded-[var(--radius-control)] text-[13px] leading-tight transition-colors focus-visible:outline-2 focus-visible:outline-border-focus md:min-h-7',
+                        collapsed ? 'justify-center' : 'ps-1.5 pe-2',
+                        isActive ? 'bg-[var(--demo-nav-active)] text-text-primary' : 'text-text-secondary hover:bg-bg-sunken hover:text-text-primary',
                       ].join(' ')}
                     >
-                      <span className="flex min-w-0 items-center gap-2">
-                        <Icon className="size-4 shrink-0" strokeWidth={1.5} />
-                        {!collapsed ? <span className="break-words">{item.label}</span> : null}
-                      </span>
-                      {!collapsed && item.badgeCount ? (
-                        <span className="tabular-nums rounded-full border border-separator bg-bg-page px-1.5 py-0.5 text-[11px] font-medium leading-none text-text-secondary">
-                          {item.badgeCount}
+                      <Icon aria-hidden="true" size={16} strokeWidth={isActive ? 2 : 1.5} absoluteStrokeWidth className="shrink-0" />
+                      {!collapsed && <span className="min-w-0 flex-1">{label}</span>}
+                      {!collapsed && badgeCount && (
+                        <span className="rounded-full bg-[var(--demo-nav-count)] px-1.5 py-0.5 text-[11px] font-medium leading-none text-text-secondary tabular-nums">
+                          {badgeCount}
                         </span>
-                      ) : null}
+                      )}
                     </Link>
                   </li>
                 );
-          })}
-        </ul>
+              })}
+            </ul>}
+          </section>
+          );
+        })}
       </nav>
 
-
-      {!collapsed ? (
-        <div className="shrink-0 px-2 pt-2 pb-2">
-          <div className="rounded-[var(--radius-card)] border border-separator bg-bg-sunken">
-            <div className="flex items-center justify-between gap-2 px-2.5 pt-2.5">
-              <span className="text-xs font-medium text-text-primary">Pilot plan usage</span>
-              <ArrowUpRight aria-hidden="true" className="size-3 text-text-muted" />
-            </div>
-            <div className="space-y-2 p-2.5">
-              <div>
-                <div className="flex items-center justify-between text-[11px] text-text-secondary">
-                  <span>Analysis runs</span>
-                  <span className="tabular-nums text-text-primary">14 / 50</span>
-                </div>
-                <div className="mt-1 h-1.5 w-full overflow-hidden rounded-full bg-bg-sunken">
-                  <div className="h-full w-[28%] rounded-full bg-border-default" />
-                </div>
-              </div>
-              <div>
-                <div className="flex items-center justify-between text-[11px] text-text-secondary">
-                  <span>Connected stores</span>
-                  <span className="tabular-nums text-text-primary">2 / 3</span>
-                </div>
-                <div className="mt-1 h-1.5 w-full overflow-hidden rounded-full bg-bg-sunken">
-                  <div className="h-full w-[67%] rounded-full bg-border-default" />
-                </div>
-              </div>
-            </div>
-            <Link
-              to={buildScopedPath('/settings?tab=billing', searchParams)}
-              onClick={onMobileClose}
-              className="block border-t border-separator bg-bg-navigation px-2.5 py-1.5 text-center text-xs font-medium text-accent-text hover:underline"
-            >
-              Manage billing &amp; quotas
-            </Link>
-          </div>
-          <Link to={buildScopedPath('/settings', searchParams)} onClick={onMobileClose}
-            className="mt-1.5 flex items-center justify-end gap-1.5 rounded-[var(--radius-control)] px-2 py-1 text-xs text-text-secondary hover:bg-bg-sunken hover:text-text-primary">
-            <Settings aria-hidden="true" className="size-3.5" strokeWidth={1.5} />
-            Workspace settings
+      {!collapsed && (
+        <div className="shrink-0 border-t border-separator p-2">
+          <Link
+            to={buildScopedPath('/settings?tab=billing', searchParams)}
+            onClick={navigate}
+            className="block rounded-[var(--radius-control)] px-2 py-2 hover:bg-bg-sunken focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border-focus"
+          >
+            <span className="flex items-center justify-between gap-2 text-xs font-semibold">
+              Pilot plan usage
+              <ArrowUpRight aria-hidden="true" size={14} strokeWidth={1.5} absoluteStrokeWidth className="shrink-0 text-text-muted" />
+            </span>
+            <span className="mt-1 block text-xs text-text-secondary tabular-nums">14/50 runs, 2/3 stores</span>
           </Link>
         </div>
-      ) : null}
+      )}
     </WorkspaceRail>
   );
 }

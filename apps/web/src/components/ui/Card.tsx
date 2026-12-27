@@ -4,7 +4,7 @@ export function Card({ className = '', children, ...props }: HTMLAttributes<HTML
   return (
     <div
       className={[
-        'rounded-[var(--radius-card)] border border-separator bg-bg-page',
+        'rounded-[var(--radius-card)] border-[0.5px] border-separator bg-bg-page',
         className,
       ].join(' ')}
       {...props}
@@ -25,7 +25,7 @@ export function CardHeader({ title, subtitle, actions, className = '' }: CardHea
   return (
     <div
       className={[
-        'flex flex-wrap items-start justify-between gap-3 border-b border-separator bg-bg-navigation px-3 py-2.5 rounded-t-[var(--radius-card)]',
+        'flex flex-wrap items-start justify-between gap-3 border-b border-separator bg-bg-page px-4 py-3.5 rounded-t-[var(--radius-card)]',
         className,
       ].join(' ')}
     >

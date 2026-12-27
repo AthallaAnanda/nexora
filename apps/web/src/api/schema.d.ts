@@ -3878,7 +3878,7 @@ export interface operations {
         };
         requestBody?: never;
         responses: {
-            /** @description Redirect to the configured OIDC provider */
+            /** @description Redirect to the configured OIDC provider or canonical loopback origin */
             302: {
                 headers: {
                     [name: string]: unknown;
@@ -3906,7 +3906,7 @@ export interface operations {
         };
         requestBody?: never;
         responses: {
-            /** @description Session created and redirected to the application root */
+            /** @description Redirect to the application root after creating a session, or return browsers to sign-in after an invalid login attempt */
             303: {
                 headers: {
                     [name: string]: unknown;

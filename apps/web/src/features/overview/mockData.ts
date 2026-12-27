@@ -1,7 +1,9 @@
 import type { EvidenceRecord } from '@/components/overlays/EvidenceDrawer';
+import type { DataScopeMode } from '@/lib/scope';
 
 export interface KpiMetricItem {
   id: string;
+  scope: DataScopeMode;
   label: string;
   value: string;
   deltaLabel: string;
@@ -39,6 +41,19 @@ export interface TrendPoint {
 }
 
 export const OVERVIEW_EVIDENCE: EvidenceRecord[] = [
+  {
+    id: 'EV-PAR-04',
+    source: 'Instagram',
+    authorLabel: '@jelajah.rani',
+    productName: 'Parfum Mini 10 ml',
+    timestamp: '2026-12-11 15:30 WIB',
+    sentiment: 'positive',
+    theme: 'Ukuran travel',
+    quote: 'Ukuran 10 ml praktis dibawa buat liburan akhir pekan.',
+    highlightedPhrase: 'praktis dibawa',
+    isSimulated: true,
+    sourceUrlLabel: 'instagram/post/ev-par-04',
+  },
   {
     id: 'EV-SER-01',
     source: 'Shopee',
@@ -122,6 +137,7 @@ export const OVERVIEW_EVIDENCE: EvidenceRecord[] = [
 export const OVERVIEW_KPIS: KpiMetricItem[] = [
   {
     id: 'kpi-mentions',
+    scope: 'market',
     label: 'Mention Volume (Mini / Travel)',
     value: '36',
     deltaLabel: '+200% count · +6 pp share',
@@ -133,6 +149,7 @@ export const OVERVIEW_KPIS: KpiMetricItem[] = [
   },
   {
     id: 'kpi-sentiment',
+    scope: 'combined',
     label: 'Aspect Satisfaction (Ukuran)',
     value: '80%',
     deltaLabel: '-2 pp vs category',
@@ -144,6 +161,7 @@ export const OVERVIEW_KPIS: KpiMetricItem[] = [
   },
   {
     id: 'kpi-units',
+    scope: 'business',
     label: 'Units Sold (My Business Data)',
     value: '70',
     deltaLabel: 'Read-only commerce',
@@ -151,18 +169,19 @@ export const OVERVIEW_KPIS: KpiMetricItem[] = [
     denominator: 'Serum A 30 ml · 2 toko terpetakan',
     syncNote: 'CSV import verified 19 Dec 2026',
     evidenceTitle: 'Units Sold & Listing Context · Serum A',
-    evidenceIds: ['EV-SER-01', 'EV-SER-02', 'EV-SER-03'],
+    evidenceIds: ['EV-SER-01', 'EV-SER-03'],
   },
   {
     id: 'kpi-rating',
+    scope: 'business',
     label: 'Average Store Rating',
     value: '3.7',
-    deltaLabel: '4/20 social tutup bocor',
-    deltaTone: 'negative',
+    deltaLabel: 'Verified store reviews',
+    deltaTone: 'neutral',
     denominator: '11 ulasan terverifikasi (pembagi terpisah dari unit)',
     syncNote: 'Shopee & TikTok Shop synced',
-    evidenceTitle: 'Store Rating & Complaint Mentions · Serum A',
-    evidenceIds: ['EV-SER-01', 'EV-SER-02', 'EV-SER-03'],
+    evidenceTitle: 'Store Rating · Serum A',
+    evidenceIds: ['EV-SER-01', 'EV-SER-03'],
   },
 ];
 

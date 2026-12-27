@@ -4,7 +4,6 @@ const workspace = { id: '00000000-0000-4000-8000-000000000001', name: 'Marketpla
 const updated = '2026-10-21T08:00:00Z';
 
 test('shows verified cancellation and keeps a refund amount separate from net units', async ({ page }) => {
-  test.skip(process.env.VITE_NEXORA_AUTH !== 'true', 'Requires the authenticated application route');
   await page.route((url) => url.pathname.startsWith('/api/'), async (route) => {
     const url = new URL(route.request().url());
     const path = url.pathname;
@@ -55,7 +54,6 @@ test('shows verified cancellation and keeps a refund amount separate from net un
 });
 
 test('shows reconciled net units and opens delivered return evidence', async ({ page }) => {
-  test.skip(process.env.VITE_NEXORA_AUTH !== 'true', 'Requires the authenticated application route');
   const run = {
     id: '00000000-0000-4000-8000-000000000002', scope: 'business', status: 'completed',
     timezone: workspace.timezone, dataset_mode: workspace.dataset_mode, from_date: '2026-10-01', through_date: '2026-10-31',

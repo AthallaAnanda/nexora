@@ -2,7 +2,6 @@ import { expect, test } from '@playwright/test';
 import type { components } from '../../src/api/schema';
 
 test('keeps conversation overlap unique and preserves demand when aspect reviews are insufficient', async ({ page }) => {
-  test.skip(process.env.VITE_NEXORA_AUTH !== 'true', 'Requires the authenticated application route');
   const workspace = { id: '00000000-0000-4000-8000-000000000001', name: 'Nexora Parfum', timezone: 'Asia/Jakarta', dataset_mode: 'simulated', role: 'editor' };
   const product = '00000000-0000-4000-8000-000000000003';
   const run = { id: '00000000-0000-4000-8000-000000000002', scope: 'combined', status: 'completed',

@@ -2,7 +2,7 @@
 
 @theme {
   /* Typography */
-  --font-sans: ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-sans: Inter, ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-data: "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
@@ -59,34 +59,34 @@
   --color-indigo-800: #252eaa;
 
   /* Tier 2: Semantic tokens (Components consume ONLY these) */
-  --color-bg-page: var(--color-neutral-0);
-  --color-bg-surface: var(--color-neutral-50);
-  --color-bg-workspace: var(--color-neutral-50);
-  --color-bg-navigation: var(--color-neutral-50);
-  --color-bg-nav-active: var(--color-neutral-200);
+  --color-bg-page: #ffffff;
+  --color-bg-surface: #fafafa;
+  --color-bg-workspace: #ffffff;
+  --color-bg-navigation: #fafafa;
+  --color-bg-nav-active: #eaeaec;
   --color-bg-raised: var(--color-neutral-0);
-  --color-bg-sunken: var(--color-neutral-100);
+  --color-bg-sunken: #f4f4f5;
 
-  --color-text-primary: var(--color-neutral-900);
-  --color-text-secondary: var(--color-neutral-600);
-  --color-text-muted: var(--color-neutral-500);
-  --color-text-disabled: var(--color-neutral-400);
+  --color-text-primary: #09090b;
+  --color-text-secondary: #5c5e69;
+  --color-text-muted: #71717a;
+  --color-text-disabled: #a1a1aa;
   --color-text-inverse: var(--color-neutral-0);
   --color-text-on-accent: var(--color-neutral-0);
 
-  --color-separator: var(--color-neutral-200);
-  --color-border-subtle: var(--color-neutral-200);
-  --color-border-default: var(--color-neutral-300);
-  --color-border-input: var(--color-neutral-400);
-  --color-border-focus: var(--color-indigo-600);
+  --color-separator: #0000001a;
+  --color-border-subtle: #0000000d;
+  --color-border-default: #0000001a;
+  --color-border-input: #71717a;
+  --color-border-focus: #09090b;
 
-  --color-accent-subtle: var(--color-indigo-50);
-  --color-accent-subtle-hover: var(--color-indigo-100);
-  --color-accent-border: var(--color-indigo-200);
-  --color-accent-solid: var(--color-indigo-600);
-  --color-accent-solid-hover: var(--color-indigo-700);
-  --color-accent-solid-active: var(--color-indigo-800);
-  --color-accent-text: var(--color-indigo-700);
+  --color-accent-subtle: #f4f4f5;
+  --color-accent-subtle-hover: #e4e4e7;
+  --color-accent-border: #d4d4d8;
+  --color-accent-solid: #09090b;
+  --color-accent-solid-hover: #27272a;
+  --color-accent-solid-active: #000000;
+  --color-accent-text: #18181b;
 
   --color-positive-subtle: var(--color-emerald-50);
   --color-positive-border: var(--color-emerald-200);
@@ -105,11 +105,11 @@
 
   /* Radii */
   --radius-control: 0.375rem;
-  --radius-card: 0.375rem;
-  --radius-panel: 0.5rem;
+  --radius-card: 0.5rem;
+  --radius-panel: 0.75rem;
 
   /* Elevation */
-  --shadow-raised: 0 1px 2px rgba(20, 23, 29, 0.05), 0 4px 12px rgba(20, 23, 29, 0.08);
+  --shadow-raised: 0 1px 2px rgba(0, 0, 0, 0.05);
   --shadow-overlay: 0 8px 30px rgba(20, 23, 29, 0.14);
 }
 
@@ -124,6 +124,19 @@
     color: var(--color-text-primary);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    font-size: 0.875rem;
+    line-height: 1.3125rem;
+  }
+
+  * {
+    scrollbar-width: none;
+  }
+
+  *::-webkit-scrollbar {
+    display: none;
   }
 
   .tabular-nums {
@@ -146,13 +159,45 @@
 }
 
 :root {
-  --workspace-rail-width: 216px;
-  --workspace-bar-height: 42px;
-  --workspace-control-height: 28px;
+  --workspace-rail-width: 204px;
+  --workspace-bar-height: 44px;
+  --workspace-control-height: 32px;
+}
+
+kbd {
+  display: inline-flex;
+  min-width: 1rem;
+  height: 1rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.25rem;
+  background: var(--color-bg-sunken);
+  font-size: 0.625rem;
+  line-height: 1;
+}
+
+.border {
+  border-width: 0.5px !important;
+}
+
+.border-t {
+  border-top-width: 0.5px !important;
+}
+
+.border-r {
+  border-right-width: 0.5px !important;
+}
+
+.border-b {
+  border-bottom-width: 0.5px !important;
+}
+
+.border-l {
+  border-left-width: 0.5px !important;
 }
 
 .workspace-rail nav a[aria-current="page"] {
-  background-color: var(--color-bg-nav-active);
+  background-color: var(--demo-nav-active, var(--color-bg-nav-active));
   color: var(--color-text-primary);
 }
 

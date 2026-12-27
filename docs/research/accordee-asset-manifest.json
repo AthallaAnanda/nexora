@@ -1,0 +1,62 @@
+{
+  "stylesheets": [
+    "https://demo.accordee.app/_next/static/immutable/chunks/3v35ggd-jai8z.css",
+    "https://demo.accordee.app/_next/static/immutable/chunks/0spjhcjdb170j.css"
+  ],
+  "scripts": [
+    "https://demo.accordee.app/_next/static/immutable/chunks/0epv-61u6_nio.js",
+    "https://demo.accordee.app/_next/static/immutable/chunks/37n_lv-toy2lh.js",
+    "https://demo.accordee.app/_next/static/immutable/chunks/1yv3yaszbnf0d.js",
+    "https://demo.accordee.app/_next/static/immutable/chunks/turbopack-19dr8k-3m82lf.js",
+    "https://demo.accordee.app/_next/static/immutable/chunks/0c2sfe5l6b4ih.js",
+    "https://demo.accordee.app/_next/static/immutable/chunks/1m4aiqyzl6rq9.js",
+    "https://demo.accordee.app/_next/static/immutable/chunks/4000of26a0ara.js",
+    "https://demo.accordee.app/_next/static/immutable/chunks/0a-55i6i2xpah.js",
+    "https://demo.accordee.app/_next/static/immutable/chunks/1gv3beljhjw6i.js",
+    "https://demo.accordee.app/_next/static/immutable/chunks/3hh9jd9n4bm1z.js",
+    "https://demo.accordee.app/_next/static/immutable/chunks/1rk4k0slmy-ih.js",
+    "https://demo.accordee.app/_next/static/immutable/chunks/330p0ir5r8spu.js",
+    "https://demo.accordee.app/_next/static/immutable/chunks/0f3niverpbdw5.js",
+    "https://demo.accordee.app/_next/static/immutable/chunks/25dfx0w8r-nq9.js",
+    "https://demo.accordee.app/_next/static/immutable/chunks/2iejccz9cx2dr.js",
+    "https://demo.accordee.app/_next/static/immutable/chunks/2zh5mrgtdbnxv.js",
+    "https://demo.accordee.app/_next/static/immutable/chunks/10ijav860gqvs.js",
+    "https://demo.accordee.app/_next/static/immutable/chunks/0lcgkc0w9i8eu.js",
+    "https://demo.accordee.app/_next/static/immutable/chunks/1bvsuxps9t6zz.js",
+    "https://demo.accordee.app/_next/static/immutable/chunks/363hp82g93jts.js",
+    "https://demo.accordee.app/_next/static/immutable/chunks/0tdx0a9xj73e0.js",
+    "https://demo.accordee.app/_next/static/immutable/chunks/2ua7agkohuhqp.js",
+    "https://demo.accordee.app/_next/static/immutable/chunks/1n_bt68630h-o.js",
+    "https://demo.accordee.app/_next/static/immutable/chunks/20d-twfafycn9.js",
+    "https://demo.accordee.app/_next/static/immutable/chunks/0bwxaoir9s28d.js",
+    "https://demo.accordee.app/_next/static/immutable/chunks/2t50h81-km2qq.js",
+    "https://demo.accordee.app/_next/static/immutable/chunks/2plfl5x04kr7k.js",
+    "https://demo.accordee.app/_next/static/immutable/chunks/3i8q_mpx82s1f.js",
+    "https://demo.accordee.app/_next/static/immutable/chunks/33usceaij8m5d.js",
+    "https://demo.accordee.app/_next/static/immutable/chunks/2aa2rz-etlwus.js",
+    "https://demo.accordee.app/_next/static/immutable/chunks/2by9q10tl1s13.js",
+    "https://demo.accordee.app/_next/static/immutable/chunks/2-pbobix3jayz.js",
+    "https://demo.accordee.app/_next/static/immutable/chunks/09dghv_6lry65.js",
+    "https://demo.accordee.app/_next/static/immutable/chunks/279x1q24w6acx.js",
+    "https://demo.accordee.app/_next/static/immutable/chunks/1dbxvpy63p1qu.js",
+    "https://demo.accordee.app/_next/static/immutable/chunks/2c87bqyundn61.js",
+    "https://demo.accordee.app/_next/static/immutable/chunks/2tt7mqcw1tc01.js",
+    "https://demo.accordee.app/_next/static/immutable/chunks/0-t_84bn0ic8f.js",
+    "https://demo.accordee.app/_next/static/immutable/chunks/1qj3bjrks917f.js",
+    "https://demo.accordee.app/_next/static/immutable/chunks/3ob_vq8xl5l7d.js",
+    "https://demo.accordee.app/_next/static/immutable/chunks/0c0hxoamwjsbw.js",
+    "https://demo.accordee.app/2447c79a8b38bf45/script.js",
+    "https://demo.accordee.app/_next/static/immutable/chunks/3xvgbr6j1m4_e.js"
+  ],
+  "images": [
+    {
+      "src": "https://demo.accordee.app/apps/stripe.png",
+      "alt": "",
+      "width": 128,
+      "height": 128
+    }
+  ],
+  "fonts": [
+    "inter, \"inter Fallback\", ui-sans-serif, system-ui, sans-serif"
+  ]
+}
