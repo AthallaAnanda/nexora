@@ -1,7 +1,10 @@
-import { Clock, Menu, Sparkles } from 'lucide-react';
+import { Clock, LayoutDashboard, Menu, Sparkles, type LucideIcon } from 'lucide-react';
+import type { ReactNode } from 'react';
+import { WorkspaceBar } from '@/components/layout/WorkspaceChrome';
 import { Button } from '@/components/ui/Button';
 import { SegmentedControl } from '@/components/ui/SegmentedControl';
-import type { DataScopeMode, GlobalScope, PeriodOption } from '@/lib/scope';
+import { STREAM_SNAPSHOT_DATE } from '@/features/streams/streamDates';
+import { formatPeriodLabel, type DataScopeMode, type GlobalScope, type PeriodOption } from '@/lib/scope';
 
 const MODE_OPTIONS = [
   { value: 'market', label: 'Market Data' },
@@ -9,73 +12,96 @@ const MODE_OPTIONS = [
   { value: 'combined', label: 'Both' },
 ] as const;
 
-const PERIOD_OPTIONS: { value: PeriodOption; label: string }[] = [
-  { value: '7d', label: 'Last 7 days' },
-  { value: '28d', label: 'Last 28 days' },
-  { value: '90d', label: 'Last 90 days' },
-];
+const PERIOD_OPTIONS: PeriodOption[] = ['7d', '28d', '90d'];
 
-export interface GlobalFilterBarProps {
+interface GlobalFilterBarProps {
+  pageIcon?: LucideIcon;
+  pageLabel: string;
   scope: GlobalScope;
   onUpdateScope: (patch: Partial<GlobalScope>) => void;
+  showScope: boolean;
+  showPeriod: boolean;
+  overviewActions?: ReactNode;
   onOpenMobileMenu: () => void;
   askAiOpen: boolean;
   onToggleAskAi: () => void;
-  runId: string;
 }
 
 export function GlobalFilterBar({
+  pageIcon: PageIcon = LayoutDashboard,
+  pageLabel,
   scope,
   onUpdateScope,
+  showScope,
+  showPeriod,
+  overviewActions,
   onOpenMobileMenu,
   askAiOpen,
   onToggleAskAi,
-  runId,
 }: GlobalFilterBarProps) {
   return (
-    <header className="z-20 grid shrink-0 grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-2 gap-y-2 border-b border-separator bg-bg-page px-3 py-2 md:flex md:min-h-11 md:gap-2 md:px-3.5">
-      <button
-        type="button"
-        onClick={onOpenMobileMenu}
-        aria-label="Open navigation menu"
-        className="inline-flex size-11 items-center justify-center rounded-[var(--radius-control)] border border-border-default bg-bg-page text-text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border-focus md:hidden"
-      >
-        <Menu aria-hidden="true" className="size-4" strokeWidth={1.75} />
-      </button>
-
-      <div className="order-last col-span-3 min-w-0 md:order-none">
-        <SegmentedControl<DataScopeMode>
-          ariaLabel="Data scope"
-          value={scope.mode}
-          options={MODE_OPTIONS}
-          onChange={(mode) => onUpdateScope({ mode })}
-          className="w-full bg-bg-surface [&>button]:min-h-7 [&>button]:flex-1 [&>button]:px-1.5 [&>button[aria-selected=true]]:border-accent-solid [&>button[aria-selected=true]]:text-accent-text md:w-auto md:[&>button]:px-2.5"
-        />
-      </div>
-
-      <label className="sr-only" htmlFor="global-period-select">Reporting period</label>
-      <select
-        id="global-period-select"
-        value={scope.period}
-        onChange={(e) => onUpdateScope({ period: e.target.value as PeriodOption })}
-        className="h-11 min-w-0 max-w-full rounded-[var(--radius-control)] border border-accent-solid bg-bg-page px-2.5 text-base font-medium text-accent-text focus-visible:outline-2 focus-visible:outline-border-focus md:h-[var(--workspace-control-height)] md:shrink-0 md:text-xs"
-      >
-        {PERIOD_OPTIONS.map((opt) => <option key={opt.value} value={opt.value}>{opt.label}</option>)}
-      </select>
-      <span className="hidden items-center gap-1.5 text-xs whitespace-nowrap text-text-secondary xl:inline-flex">
-        <Clock aria-hidden="true" className="size-3.5 shrink-0" strokeWidth={1.5} />
-        {scope.tz}
-      </span>
-
-      <div className="flex shrink-0 items-center gap-2 md:ml-auto">
-        <span title="Active published analysis run" className="hidden font-mono text-[11px] whitespace-nowrap text-text-muted xl:inline">
-          {runId}
-        </span>
-        <Button variant="primary" size="sm" onClick={onToggleAskAi} aria-expanded={askAiOpen}>
-          <Sparkles aria-hidden="true" className="size-3.5 shrink-0" strokeWidth={1.5} />
-          <span>Ask AI</span>
+    <div className="shrink-0 bg-bg-page">
+      <WorkspaceBar className="flex justify-between border-b border-separator px-2 md:px-3">
+        <div className="flex min-w-0 items-center gap-2">
+          <Button
+            variant="ghost"
+            onClick={onOpenMobileMenu}
+            aria-label="Open navigation menu"
+            aria-haspopup="dialog"
+            className="size-11 md:hidden"
+          >
+            <Menu aria-hidden="true" size={16} strokeWidth={1.5} absoluteStrokeWidth />
+          </Button>
+          <nav aria-label="Breadcrumb" className="flex min-w-0 items-center gap-2">
+            <PageIcon aria-hidden="true" size={15} strokeWidth={1.5} className="shrink-0 text-text-muted" />
+            {showScope
+              ? <h1 className="truncate text-sm font-medium">{pageLabel}</h1>
+              : <span aria-current="page" className="truncate font-medium">{pageLabel}</span>}
+          </nav>
+        </div>
+        <Button
+          variant="secondary"
+          onClick={onToggleAskAi}
+          aria-expanded={askAiOpen}
+          className="shrink-0 gap-1.5 ps-2 pe-2.5 md:min-h-7! aria-expanded:bg-bg-sunken"
+        >
+          <Sparkles aria-hidden="true" size={14} strokeWidth={1.75} className="text-text-secondary" />
+          Ask AI
         </Button>
-      </div>
-    </header>
+      </WorkspaceBar>
+
+      {(showScope || showPeriod) && (
+        <div className="flex min-h-11 min-w-0 flex-wrap items-center gap-x-3 gap-y-1 border-b border-separator px-2 py-1.5">
+          {showScope && (
+            <SegmentedControl<DataScopeMode>
+              ariaLabel="Data scope"
+              value={scope.mode}
+              options={MODE_OPTIONS}
+              onChange={(mode) => onUpdateScope({ mode })}
+              className="w-full border-transparent! bg-transparent! p-0! md:w-auto [&>button]:min-h-10 [&>button]:flex-1 [&>button]:border-transparent! [&>button]:shadow-none! [&>button[aria-selected=true]]:bg-bg-sunken! md:[&>button]:min-h-7 md:[&>button]:px-2.5"
+            />
+          )}
+          {overviewActions}
+          {showPeriod && (
+            <>
+              <label className="sr-only" htmlFor="global-period-select">Reporting period</label>
+              <select
+                id="global-period-select"
+                aria-describedby="global-period-snapshot"
+                value={scope.period}
+                onChange={(event) => onUpdateScope({ period: event.target.value as PeriodOption })}
+                className="min-h-10 max-w-full rounded-[var(--radius-control)] border border-border-input bg-bg-page ps-2.5 pe-2 text-[13px] text-text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border-focus md:min-h-7"
+              >
+                {PERIOD_OPTIONS.map((period) => <option key={period} value={period}>{formatPeriodLabel(period)}</option>)}
+              </select>
+              <span id="global-period-snapshot" className="flex min-w-0 items-center gap-1.5 text-xs text-text-secondary">
+                <Clock aria-hidden="true" size={14} strokeWidth={1.5} className="shrink-0" />
+                Through {STREAM_SNAPSHOT_DATE} (WIB)
+              </span>
+            </>
+          )}
+        </div>
+      )}
+    </div>
   );
 }

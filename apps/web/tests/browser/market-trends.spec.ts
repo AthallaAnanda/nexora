@@ -1,7 +1,6 @@
 import { expect, test } from '@playwright/test';
 
 test('recounts the Parfum Mini topic and opens evidence without the dominant thread', async ({ page }) => {
-  test.skip(process.env.VITE_NEXORA_AUTH !== 'true', 'Requires the authenticated application route');
   const workspace = { id: '00000000-0000-4000-8000-000000000001', name: 'Tren parfum', timezone: 'Asia/Jakarta', dataset_mode: 'simulated', role: 'editor' };
   const rule = '00000000-0000-4000-8000-000000000003';
   const run = {

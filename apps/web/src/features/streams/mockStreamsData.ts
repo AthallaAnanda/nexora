@@ -111,6 +111,22 @@ export const SOCIAL_STREAM_ROWS: SocialStreamRow[] = [
     monitoredObject: 'Serum A 30 ml',
     evidenceIds: ['EV-SER-03'],
   },
+  {
+    id: 'soc-6',
+    kind: 'post',
+    platform: 'Instagram',
+    account: '@jelajah.rani',
+    content: 'Ukuran 10 ml praktis dibawa buat liburan akhir pekan.',
+    postedAt: '11 Dec 2026 · 15:30',
+    likes: 18,
+    replies: 2,
+    shares: null,
+    views: null,
+    sentiment: 'positive',
+    affiliate: 'organic',
+    monitoredObject: 'Parfum Mini 10 ml',
+    evidenceIds: ['EV-PAR-04'],
+  },
 ];
 
 export const REVIEW_STREAM_ROWS: ReviewStreamRow[] = [

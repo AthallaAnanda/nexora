@@ -1,7 +1,6 @@
 import { expect, test } from '@playwright/test';
 
 test('previews and pauses a monitor, then reads evidence from an in-app alert', async ({ page }) => {
-  test.skip(process.env.VITE_NEXORA_AUTH !== 'true', 'Requires the authenticated application route');
   const workspace = { id: '00000000-0000-4000-8000-000000000001', name: 'Monitor test', timezone: 'Asia/Jakarta', dataset_mode: 'simulated', role: 'owner' };
   const product = { id: '00000000-0000-4000-8000-000000000002', name: 'Parfum Mini' };
   const recipient = { id: '00000000-0000-4000-8000-000000000003', name: 'Rina' };

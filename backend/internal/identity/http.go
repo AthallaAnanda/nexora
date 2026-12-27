@@ -10,6 +10,7 @@ import (
 	"errors"
 	"net/http"
 	"net/url"
+	"strings"
 	"time"
 
 	"github.com/coreos/go-oidc/v3/oidc"
@@ -57,6 +58,7 @@ type Handler struct {
 	oauth               oauth2.Config
 	verifier            *oidc.IDTokenVerifier
 	origin              string
+	publicHost          string
 	secure              bool
 	monitorEmailEnabled bool
 	dokuEnabled         bool
@@ -91,9 +93,10 @@ func New(ctx context.Context, pool *pgxpool.Pool, config Config) (*Handler, erro
 			Endpoint: provider.Endpoint(), RedirectURL: config.PublicOrigin + "/api/auth/callback",
 			Scopes: []string{oidc.ScopeOpenID, "profile", "email"},
 		},
-		verifier: provider.Verifier(&oidc.Config{ClientID: config.ClientID}),
-		origin:   config.PublicOrigin,
-		secure:   origin.Scheme == "https",
+		verifier:   provider.Verifier(&oidc.Config{ClientID: config.ClientID}),
+		origin:     config.PublicOrigin,
+		publicHost: origin.Host,
+		secure:     origin.Scheme == "https",
 	}, nil
 }
 
@@ -121,6 +124,11 @@ func (h *Handler) Routes() http.Handler {
 }
 
 func (h *Handler) login(w http.ResponseWriter, r *http.Request) {
+	// A loopback alias would otherwise receive the cookie on a different host from the callback.
+	if !h.secure && r.Host != h.publicHost {
+		http.Redirect(w, r, h.origin+"/api/auth/login", http.StatusFound)
+		return
+	}
 	state, nonce, verifier := randomToken(), randomToken(), oauth2.GenerateVerifier()
 	ctx := r.Context()
 	if err := h.queries.DeleteExpiredLoginAttempts(ctx); err != nil {
@@ -142,7 +150,7 @@ func (h *Handler) callback(w http.ResponseWriter, r *http.Request) {
 	cookie, err := r.Cookie(attemptCookie)
 	state, code := r.URL.Query().Get("state"), r.URL.Query().Get("code")
 	if err != nil || state == "" || code == "" || subtle.ConstantTimeCompare([]byte(cookie.Value), []byte(state)) != 1 {
-		fail(w, http.StatusBadRequest, "INVALID_LOGIN")
+		invalidLogin(w, r)
 		return
 	}
 	h.cookie(w, attemptCookie, "/api/auth", "", -1)
@@ -150,7 +158,7 @@ func (h *Handler) callback(w http.ResponseWriter, r *http.Request) {
 	defer cancel()
 	attempt, err := h.queries.ConsumeLoginAttempt(ctx, digest(state))
 	if errors.Is(err, pgx.ErrNoRows) {
-		fail(w, http.StatusBadRequest, "INVALID_LOGIN")
+		invalidLogin(w, r)
 		return
 	}
 	if err != nil {
@@ -218,6 +226,14 @@ func (h *Handler) callback(w http.ResponseWriter, r *http.Request) {
 	}
 	h.cookie(w, sessionCookie, "/", session, int(sessionLifetime.Seconds()))
 	http.Redirect(w, r, "/", http.StatusSeeOther)
+}
+
+func invalidLogin(w http.ResponseWriter, r *http.Request) {
+	if strings.Contains(r.Header.Get("Accept"), "text/html") {
+		http.Redirect(w, r, "/?login=retry", http.StatusSeeOther)
+		return
+	}
+	fail(w, http.StatusBadRequest, "INVALID_LOGIN")
 }
 
 func (h *Handler) session(w http.ResponseWriter, r *http.Request) {

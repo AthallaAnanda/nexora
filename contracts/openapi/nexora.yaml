@@ -41,7 +41,7 @@ paths:
       operationId: startLogin
       responses:
         '302':
-          description: Redirect to the configured OIDC provider
+          description: Redirect to the configured OIDC provider or canonical loopback origin
         '503':
           description: Authentication storage is unavailable
   /api/auth/callback:
@@ -58,7 +58,7 @@ paths:
           schema: {type: string}
       responses:
         '303':
-          description: Session created and redirected to the application root
+          description: Redirect to the application root after creating a session, or return browsers to sign-in after an invalid login attempt
         '400':
           description: Invalid or expired login attempt
         '401':

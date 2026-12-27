@@ -97,7 +97,7 @@ export function useGlobalScope() {
 export function formatModeLabel(mode: DataScopeMode): string {
   if (mode === 'market') return 'Market Data';
   if (mode === 'business') return 'My Business Data';
-  return 'Combined';
+  return 'Both';
 }
 
 export function formatPeriodLabel(period: PeriodOption): string {

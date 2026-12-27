@@ -1,7 +1,6 @@
 import { expect, test } from '@playwright/test';
 
 test('compares size, usage and composition questions with listing evidence', async ({ page }) => {
-  test.skip(process.env.VITE_NEXORA_AUTH !== 'true', 'Requires the authenticated application route');
   const workspace = { id: '00000000-0000-4000-8000-000000000001', name: 'Listing checks', timezone: 'Asia/Jakarta', dataset_mode: 'actual', role: 'editor' };
   const product = '00000000-0000-4000-8000-000000000003';
   const run = {

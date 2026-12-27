@@ -83,16 +83,26 @@ NEXORA_AUTH_TEST_ORIGIN=http://127.0.0.1:8080 pnpm run test:browser --project de
 
 ### Frontend dengan login
 
-Untuk frontend lokal, gunakan PUBLIC_ORIGIN=http://127.0.0.1:5173 saat menjalankan API. Jalankan Vite pada origin yang sama dengan mengaktifkan mode autentikasi:
+Untuk frontend lokal, gunakan PUBLIC_ORIGIN=http://127.0.0.1:5173 saat menjalankan API. Jalankan Vite pada origin yang sama:
 
 ```sh
 cd apps/web
-VITE_NEXORA_AUTH=true pnpm run dev --host 127.0.0.1 --port 5173 --strictPort
+pnpm run dev --host 127.0.0.1 --port 5173 --strictPort
 ```
 
-Vite meneruskan /api ke Go di port 8080. Build yang mengaktifkan VITE_NEXORA_AUTH menampilkan login dan pemilih workspace dari API. Mode simulasi tersedia melalui build tanpa flag tersebut. Workspace aktual ditampilkan sebagai ringkasan keanggotaan. Fitur dashboard yang masih memakai data simulasi tersedia dalam mode demo.
+Vite meneruskan /api ke Go di port 8080. Build pengembangan dan produksi memakai alur login, rute, dan komponen workspace yang sama.
 
 Jika realm Keycloak sudah diimpor sebelum URI frontend ditambahkan, tambahkan http://127.0.0.1:5173/api/auth/callback ke daftar redirect URI client nexora-local di admin Keycloak.
+
+### Workspace demo lokal
+
+Demo memakai workspace berlabel **Simulated** di aplikasi yang sama. Setelah akun developer masuk sekali, jalankan dari root repo pada database Compose lokal:
+
+```sh
+docker compose -f deploy/compose.yaml exec -T postgres psql -U nexora -d nexora -v issuer=http://127.0.0.1:58080/realms/nexora -v email=developer@example.test < backend/testdata/demo-workspace.sql
+```
+
+Pilih **Nexora Demo**, lalu jalankan analisis 28 hari untuk **Both**, **Market Data**, dan **My Business Data** melalui Overview. Worker yang sama memproses contoh mention, ulasan, dan unit CSV. Menjalankan fixture kembali memakai workspace simulasi yang sudah ada.
 
 ### Membuat workspace
 

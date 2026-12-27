@@ -2,6 +2,7 @@ import { PageHeader, PageTitle } from '@/components/layout/PageHeader';
 import { useMemo, useState } from 'react';
 import { DataTable } from '@/components/ui/DataTable';
 import { StreamActivity } from './StreamActivity';
+import { isInStreamPeriod } from './streamDates';
 import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
 import { Card, CardHeader } from '@/components/ui/Card';
@@ -10,7 +11,7 @@ import { getEvidenceByIds } from '@/features/overview/mockData';
 import { REVIEW_STREAM_ROWS } from '@/features/streams/mockStreamsData';
 
 export function ReviewStreamPage() {
-  const { openEvidence, runId } = useShellOverlays();
+  const { openEvidence, runId, scope: { period } } = useShellOverlays();
   const [product, setProduct] = useState('all');
   const [store, setStore] = useState('all');
   const [rating, setRating] = useState('all');
@@ -20,6 +21,7 @@ export function ReviewStreamPage() {
 
   const rows = REVIEW_STREAM_ROWS.filter(
     (r) =>
+      isInStreamPeriod(r.postedAt, period) &&
       (product === 'all' || r.productName === product) &&
       (store === 'all' || r.storeName === store) &&
       (rating === 'all' || r.rating === Number(rating)),

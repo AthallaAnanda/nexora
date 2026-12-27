@@ -1,7 +1,6 @@
 import { expect, test } from '@playwright/test';
 
 test('opens benchmark evidence and keeps the snapshot default when a viewer changes comparators', async ({ page }) => {
-  test.skip(process.env.VITE_NEXORA_AUTH !== 'true', 'Requires the authenticated application route');
   const workspace = { id: '00000000-0000-4000-8000-000000000001', name: 'Benchmark', timezone: 'Asia/Jakarta', dataset_mode: 'simulated', role: 'viewer' };
   const run = { id: '00000000-0000-4000-8000-000000000002', scope: 'combined', status: 'completed',
     timezone: workspace.timezone, dataset_mode: workspace.dataset_mode, from_date: '2026-01-08', through_date: '2026-01-14' };

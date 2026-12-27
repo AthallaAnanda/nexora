@@ -10,7 +10,7 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
   primary:
-    'bg-accent-solid text-text-on-accent border border-transparent hover:bg-accent-solid-hover active:bg-accent-solid-active',
+    'bg-accent-solid text-text-on-accent border border-transparent hover:bg-accent-solid-hover active:bg-accent-solid-active shadow-[0_1px_2px_rgba(0,0,0,0.12)]',
   secondary:
     'bg-bg-page text-text-primary border border-border-default hover:bg-bg-sunken',
   ghost:
@@ -21,7 +21,7 @@ const VARIANT_CLASSES: Record<ButtonVariant, string> = {
 
 const SIZE_CLASSES: Record<ButtonSize, string> = {
   sm: 'min-h-11 px-2.5 text-xs gap-1.5 md:min-h-[var(--workspace-control-height)]',
-  md: 'min-h-11 px-3 text-sm gap-2 md:min-h-8',
+  md: 'min-h-11 px-3 text-sm gap-2 md:min-h-[30px]',
 };
 
 export function Button({

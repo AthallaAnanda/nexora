@@ -1,7 +1,6 @@
 import { expect, test } from '@playwright/test';
 
 test('sorts Social Stream by followers and distinguishes zero from unavailable', async ({ page }) => {
-  test.skip(process.env.VITE_NEXORA_AUTH !== 'true', 'Requires the authenticated application route');
   const workspace = { id: '00000000-0000-4000-8000-000000000001', name: 'Social research', timezone: 'Asia/Jakarta', dataset_mode: 'actual', role: 'owner' };
   const run = { id: '00000000-0000-4000-8000-000000000002', scope: 'market', status: 'completed', from_date: '2026-01-01', through_date: '2026-01-10', timezone: workspace.timezone, dataset_mode: workspace.dataset_mode };
   const common = { kind: 'mention', platform: 'youtube', happened_on: '2026-01-07', source_revision: 1, content_type: 'comment' };
@@ -42,7 +41,6 @@ test('sorts Social Stream by followers and distinguishes zero from unavailable',
 });
 
 test('separates creator and campaign contributions and opens their source mentions', async ({ page }) => {
-  test.skip(process.env.VITE_NEXORA_AUTH !== 'true', 'Requires the authenticated application route');
   const workspace = { id: '00000000-0000-4000-8000-000000000001', name: 'Social research', timezone: 'Asia/Jakarta', dataset_mode: 'actual', role: 'owner' };
   const run = { id: '00000000-0000-4000-8000-000000000002', scope: 'market', status: 'completed', from_date: '2026-01-01', through_date: '2026-01-10', timezone: workspace.timezone, dataset_mode: workspace.dataset_mode };
   const common = { kind: 'mention', platform: 'youtube', happened_on: '2026-01-07', source_revision: 1, content_type: 'comment' };

@@ -8,7 +8,6 @@ const storeId = '00000000-0000-4000-8000-000000000004';
 const assigneeId = '00000000-0000-4000-8000-000000000005';
 
 test('assigns a conversation to an eligible Sales Admin', async ({ page }) => {
-  test.skip(process.env.VITE_NEXORA_AUTH !== 'true', 'Requires the authenticated application route');
   const ownerWorkspace = { ...workspace, role: 'owner' };
   let assigned = false;
   await page.route((url) => url.pathname.startsWith('/api/'), async (route) => {
@@ -53,7 +52,6 @@ test('assigns a conversation to an eligible Sales Admin', async ({ page }) => {
 });
 
 test('shows assigned conversation and removes it when its source or grant is withdrawn', async ({ page }) => {
-  test.skip(process.env.VITE_NEXORA_AUTH !== 'true', 'Requires the authenticated application route');
   const summary = { id: taskId, store_id: storeId, store_name: 'Toko A', status: 'assigned', revision: 1,
     updated_at: '2026-01-14T07:00:00Z', platform: 'x', happened_on: '2026-01-13', product_name: 'Tabir Surya' };
   let revoked = false;
@@ -101,7 +99,6 @@ test('shows assigned conversation and removes it when its source or grant is wit
 });
 
 test('lets an owner grant and revoke store access for a Viewer', async ({ page }) => {
-  test.skip(process.env.VITE_NEXORA_AUTH !== 'true', 'Requires the authenticated application route');
   const owned = { ...workspace, role: 'owner' };
   let grantActive = false;
   await page.route((url) => url.pathname.startsWith('/api/'), async (route) => {

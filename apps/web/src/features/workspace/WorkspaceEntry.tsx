@@ -24,6 +24,7 @@ import { Card, CardBody, CardHeader } from '@/components/ui/Card';
 import { Layers } from 'lucide-react';
 
 const loginDestination = 'nexora.loginDestination';
+const workspacePreference = (userId: string) => 'nexora.workspace.' + userId;
 const WorkspaceInsights = lazy(() => import('@/features/insights/WorkspaceInsights'));
 const WorkspaceReports = lazy(() => import('@/features/reports/WorkspaceReports'));
 const WorkspaceBilling = lazy(() => import('@/features/billing/WorkspaceBilling'));
@@ -49,15 +50,6 @@ export function WorkspaceEntry({ view = 'workspace' }: { view?: WorkspaceView | 
     },
   });
 
-  useEffect(() => {
-    if (!session.data) return;
-    const destination = sessionStorage.getItem(loginDestination);
-    if (!destination) return;
-    sessionStorage.removeItem(loginDestination);
-    const url = new URL(destination, window.location.origin);
-    if (url.origin === window.location.origin) navigate(url.pathname + url.search, { replace: true });
-  }, [navigate, session.data]);
-
   const list = useQuery({
     queryKey: ['auth', 'workspaces', session.data?.id],
     enabled: Boolean(session.data) && view !== 'sales-inbox',
@@ -72,6 +64,34 @@ export function WorkspaceEntry({ view = 'workspace' }: { view?: WorkspaceView | 
       return data;
     },
   });
+
+  useEffect(() => {
+    if (!session.data) return;
+    const destination = sessionStorage.getItem(loginDestination);
+    if (destination) {
+      sessionStorage.removeItem(loginDestination);
+      const url = new URL(destination, window.location.origin);
+      if (url.origin === window.location.origin && url.pathname + url.search !== location.pathname + location.search) {
+        navigate(url.pathname + url.search, { replace: true });
+        return;
+      }
+    }
+    if (view === 'sales-inbox' || workspaceId || !list.isSuccess) return;
+
+    const remembered = localStorage.getItem(workspacePreference(session.data.id));
+    const actual = list.data.filter((workspace) => workspace.dataset_mode === 'actual');
+    const destinationWorkspace = list.data.find(({ id }) => id === remembered)
+      ?? (list.data.length === 1 ? list.data[0] : actual.length === 1 ? actual[0] : undefined);
+    if (!destinationWorkspace) return;
+
+    const next = new URLSearchParams(location.search);
+    next.delete('login');
+    next.set('workspace', destinationWorkspace.id);
+    navigate({
+      pathname: view === 'workspace' ? '/overview' : location.pathname,
+      search: next.toString(),
+    }, { replace: true });
+  }, [navigate, session.data, location.pathname, location.search, view, workspaceId, list.data, list.isSuccess]);
 
   const active = useQuery({
     queryKey: ['auth', 'workspace', session.data?.id, workspaceId],
@@ -88,6 +108,12 @@ export function WorkspaceEntry({ view = 'workspace' }: { view?: WorkspaceView | 
       return data;
     },
   });
+
+  useEffect(() => {
+    if (session.data && active.data && !active.isError) {
+      localStorage.setItem(workspacePreference(session.data.id), active.data.id);
+    }
+  }, [active.data, active.isError, session.data]);
 
   const logout = useMutation({
     mutationFn: async () => {
@@ -132,13 +158,26 @@ export function WorkspaceEntry({ view = 'workspace' }: { view?: WorkspaceView | 
     onSuccess: async (workspace) => {
       setName('');
       submission.current = null;
-      selectWorkspace(workspace.id);
+      if (view === 'workspace' || (view === 'analysis' && !productId)) {
+        selectWorkspace(workspace.id);
+      } else {
+        navigate({ pathname: '/overview', search: new URLSearchParams({ workspace: workspace.id }).toString() });
+      }
       await queryClient.invalidateQueries({ queryKey: ['auth', 'workspaces', session.data?.id] });
     },
   });
 
   function selectWorkspace(id: string) {
-    setParams(id ? { workspace: id } : {});
+    if (!id || workspaceId) {
+      setParams(id ? { workspace: id } : {});
+      return;
+    }
+    setParams((previous) => {
+      const next = new URLSearchParams(previous);
+      next.delete('login');
+      next.set('workspace', id);
+      return next;
+    });
   }
 
   const workspaceForm = (
@@ -291,8 +330,11 @@ export function WorkspaceEntry({ view = 'workspace' }: { view?: WorkspaceView | 
         <Card>
           <CardBody className="space-y-5 p-6 sm:p-8">
             <h1 className="text-2xl font-semibold tracking-tight sm:text-[28px]">Sign in to NEXORA</h1>
+            {params.get('login') === 'retry' && (
+              <p role="alert" className="text-sm text-text-secondary">Percobaan masuk tidak bisa dilanjutkan. Klik Sign in untuk memulai lagi.</p>
+            )}
             <Button size="md" variant="primary" onClick={() => {
-              sessionStorage.setItem(loginDestination, location.pathname + location.search);
+              if (params.get('login') !== 'retry') sessionStorage.setItem(loginDestination, location.pathname + location.search);
               window.location.assign('/api/auth/login');
             }}>Sign in</Button>
             <Link className="nexora-link ms-3 text-sm" to="/pricing">Lihat paket</Link>
@@ -333,7 +375,7 @@ export function WorkspaceEntry({ view = 'workspace' }: { view?: WorkspaceView | 
               </div>
             ) : <p role="alert">This workspace is unavailable.</p>
           )}
-          {view === 'workspace' && (
+          {(view === 'workspace' || (list.isSuccess && list.data.length === 0)) && (
             <>
               <Card><CardHeader title="New workspace" /><CardBody>{workspaceForm}</CardBody></Card>
               <AcceptWorkspaceInvite key={session.data.id} userId={session.data.id} onJoined={selectWorkspace} />

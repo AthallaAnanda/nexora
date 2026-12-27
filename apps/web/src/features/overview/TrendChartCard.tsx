@@ -136,7 +136,7 @@ export function TrendChartCard({ compact = false }: { compact?: boolean }) {
   }, [viewMode, unitMode, excludeDominantThread]);
 
   return (
-    <Card className={compact ? 'min-w-0 border-transparent bg-bg-navigation' : undefined}>
+    <Card className={compact ? 'min-w-0' : undefined}>
       <CardHeader
         title="Category topic trend: Mini / travel size demand"
         subtitle="Denominator: percakapan unik relevan pada kategori dan kanal sama (TREND-01, TREND-02). Pita referensi menandai rentang referensi 5%–7%."
@@ -166,7 +166,7 @@ export function TrendChartCard({ compact = false }: { compact?: boolean }) {
           <div
             key="chart"
             ref={chartContainerRef}
-            className={compact ? 'h-36 w-full' : 'h-[260px] w-full'}
+            className={compact ? 'h-52 w-full' : 'h-[260px] w-full'}
             role="img"
             aria-label={`Line chart comparing current and previous period mini-size topic ${unitMode}`}
           />

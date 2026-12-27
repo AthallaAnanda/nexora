@@ -2,17 +2,14 @@ import { useState } from 'react';
 import { AtSign, CheckCircle2, Send, Sparkles, X } from 'lucide-react';
 import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
-import type { GlobalScope } from '@/lib/scope';
-import { formatModeLabel, formatPeriodLabel } from '@/lib/scope';
 
 export interface AskAiSidePanelProps {
   open: boolean;
   onClose: () => void;
-  scope: GlobalScope;
   runId: string;
 }
 
-export function AskAiSidePanel({ open, onClose, scope, runId }: AskAiSidePanelProps) {
+export function AskAiSidePanel({ open, onClose, runId }: AskAiSidePanelProps) {
   const [prompt, setPrompt] = useState('');
   const [confirmSaveOpen, setConfirmSaveOpen] = useState(false);
   const [savedNotice, setSavedNotice] = useState(false);
@@ -40,14 +37,11 @@ export function AskAiSidePanel({ open, onClose, scope, runId }: AskAiSidePanelPr
         </button>
       </div>
 
-      {/* Inherited scope chips (never mutates parent URL/filter — AI-13) */}
       <div className="shrink-0 border-b border-separator bg-bg-surface px-4 py-2.5">
         <p className="text-[11px] font-semibold uppercase tracking-[0.05em] text-text-muted">
-          Inherited context
+          Demo example
         </p>
         <div className="mt-1.5 flex flex-wrap gap-1.5">
-          <Badge tone="neutral">{formatModeLabel(scope.mode)}</Badge>
-          <Badge tone="neutral">{formatPeriodLabel(scope.period)}</Badge>
           <Badge tone="neutral" className="font-mono text-[11px]">
             {runId}
           </Badge>
