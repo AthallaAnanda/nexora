@@ -1,4 +1,5 @@
 <p align="center">
+  <br>
   <img src="docs/assets/nexora-logo.png" alt="Nexora" width="240">
 </p>
 
