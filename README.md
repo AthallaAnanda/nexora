@@ -1,5 +1,9 @@
 # Nexora
 
+<p align="center">
+  <img src="docs/assets/nexora-logo.png" alt="Nexora logo" width="480">
+</p>
+
 Nexora is an AI-powered consumer and commerce intelligence workspace for Indonesian brands. It helps product, marketing, and sales teams turn marketplace reviews and social conversations into decisions they can track and evaluate.
 
 A brand team can spot a recurring buyer question, check whether it appears across independent sources, match it to a product variant sold in its stores, and decide whether to change a listing, test a bundle, or gather more evidence. Each test can have an owner, a success indicator, and a review date so the team can see what happened after the change.
