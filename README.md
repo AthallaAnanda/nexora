@@ -1,6 +1,8 @@
 <p align="center">
-  <img src="docs/assets/nexora-logo.png" alt="Nexora" width="320">
+  <img src="docs/assets/nexora-logo.png" alt="Nexora" width="240">
 </p>
+
+---
 
 <p align="center">
   <strong>See Beyond Your Market.</strong><br>
